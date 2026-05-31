@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="mj7-VA-hjY">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="mj7-VA-hjY">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -35,27 +36,46 @@
                         <viewLayoutGuide key="safeArea" id="N6F-CO-wFP"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Item 2" id="ux7-l1-owY"/>
+                    <tabBarItem key="tabBarItem" tag="1" title="Item 2" image="star" catalog="system" id="ux7-l1-owY"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Uh4-Qm-edA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1769" y="378"/>
+            <point key="canvasLocation" x="1769" y="353"/>
         </scene>
-        <!--Item 1-->
-        <scene sceneID="2LY-zX-8A8">
+        <!--Sports-->
+        <scene sceneID="Dml-hd-5nk">
             <objects>
-                <viewController id="02x-Jg-8LP" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="yh4-Er-iqJ">
+                <collectionViewController storyboardIdentifier="SportsViewController" id="OW9-dh-62n" customClass="SportsViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <collectionView key="view" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="q6e-nK-3jn">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="uzk-6b-9hX"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <tabBarItem key="tabBarItem" title="Item 1" id="adT-NZ-G5l"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="MME-Gq-FPe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Jdl-Fh-7IZ">
+                            <size key="itemSize" width="128" height="128"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                        <cells>
+                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="SportCell" id="gKq-eQ-pQs" customClass="SportsViewCell" customModule="GoSports" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="D94-UU-pe0">
+                                    <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </collectionViewCellContentView>
+                            </collectionViewCell>
+                        </cells>
+                        <connections>
+                            <outlet property="dataSource" destination="OW9-dh-62n" id="UO8-aQ-RvW"/>
+                            <outlet property="delegate" destination="OW9-dh-62n" id="NIo-ge-m0t"/>
+                        </connections>
+                    </collectionView>
+                    <tabBarItem key="tabBarItem" title="Sports" image="sportscourt" catalog="system" selectedImage="sportscourt.fill" id="oiU-s6-M46"/>
+                </collectionViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="2sC-fO-1oF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1769" y="-229"/>
+            <point key="canvasLocation" x="1769" y="-483"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="1Xj-ll-zhP">
@@ -68,7 +88,7 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </tabBar>
                     <connections>
-                        <segue destination="02x-Jg-8LP" kind="relationship" relationship="viewControllers" id="NGp-lT-owg"/>
+                        <segue destination="OW9-dh-62n" kind="relationship" relationship="viewControllers" id="oMe-0M-7DF"/>
                         <segue destination="ovk-TM-HhW" kind="relationship" relationship="viewControllers" id="aJy-Sk-Rb4"/>
                     </connections>
                 </tabBarController>
@@ -78,6 +98,9 @@
         </scene>
     </scenes>
     <resources>
+        <image name="sportscourt" catalog="system" width="128" height="83"/>
+        <image name="sportscourt.fill" catalog="system" width="128" height="83"/>
+        <image name="star" catalog="system" width="128" height="116"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

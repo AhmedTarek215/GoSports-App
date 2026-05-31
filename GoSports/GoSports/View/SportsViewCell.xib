@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleAspectFit" id="gTV-IL-0wX" customClass="SportsViewCell" customModule="GoSports" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="140" height="191"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="140" height="191"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Basketball" translatesAutoresizingMaskIntoConstraints="NO" id="RVc-Ye-wgV">
+                        <rect key="frame" x="0.0" y="0.0" width="140" height="191"/>
+                    </imageView>
+                    <view alpha="0.13" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="n8y-xB-96E">
+                        <rect key="frame" x="0.0" y="0.0" width="140" height="191"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Basketball" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="odY-cZ-5Nv">
+                        <rect key="frame" x="12" y="156" width="92" height="23"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="19"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="RVc-Ye-wgV" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="6j4-Cc-xbf"/>
+                <constraint firstAttribute="bottom" secondItem="n8y-xB-96E" secondAttribute="bottom" id="9T2-yw-fgc"/>
+                <constraint firstItem="n8y-xB-96E" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="W8j-zl-gej"/>
+                <constraint firstItem="RVc-Ye-wgV" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Xxd-HQ-LVk"/>
+                <constraint firstAttribute="bottom" secondItem="RVc-Ye-wgV" secondAttribute="bottom" id="YY8-Ep-sa3"/>
+                <constraint firstAttribute="trailing" secondItem="n8y-xB-96E" secondAttribute="trailing" id="i2K-cx-pJR"/>
+                <constraint firstAttribute="trailing" secondItem="RVc-Ye-wgV" secondAttribute="trailing" id="jzc-yO-Gxg"/>
+                <constraint firstItem="odY-cZ-5Nv" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="12" id="nHL-1L-Djn"/>
+                <constraint firstItem="n8y-xB-96E" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="qjO-4m-fn3"/>
+                <constraint firstAttribute="bottom" secondItem="odY-cZ-5Nv" secondAttribute="bottom" constant="12" id="qyU-1U-2cg"/>
+            </constraints>
+            <size key="customSize" width="140" height="191"/>
+            <connections>
+                <outlet property="blurView" destination="n8y-xB-96E" id="yfA-Pc-0Dm"/>
+                <outlet property="sportImage" destination="RVc-Ye-wgV" id="CaQ-Sa-XD5"/>
+                <outlet property="sportLabel" destination="odY-cZ-5Nv" id="LMA-Ww-LdC"/>
+            </connections>
+            <point key="canvasLocation" x="152.67175572519082" y="0.35211267605633806"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="Basketball" width="171" height="214"/>
+    </resources>
+</document>
