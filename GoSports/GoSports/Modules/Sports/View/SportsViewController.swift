@@ -7,20 +7,20 @@
 
 import UIKit
 
-protocol SportsViewProtocol {
-    
+protocol SportsViewProtocol : AnyObject {
+    func navigateToLeaguesViewController() // Will take an array of leagues and pass it to the leagues view controller
+    func showNoInternetAlert()
 }
 
 class SportsViewController: UICollectionViewController {
 
     let reuseIdentifier = "SportCell"
-    
-    var isAvailavble : Bool?
-    
-    // Will have an array that will store the leagues sent from the presenter to send it to the league details
+    var presenter : SportsPresenter?
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        presenter = SportsPresenter(self)
         
         self.configNavigationController()
         self.registerCell()
@@ -68,7 +68,7 @@ class SportsViewController: UICollectionViewController {
     }
 
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        <#code#>
+        // Will send the index of the selected item to the presenter 
     }
 }
 
@@ -90,5 +90,15 @@ extension SportsViewController: UICollectionViewDelegateFlowLayout {
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
         return UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
+    }
+}
+
+extension SportsViewController : SportsViewProtocol {
+    func navigateToLeaguesViewController() {
+        
+    }
+    
+    func showNoInternetAlert() {
+        
     }
 }
