@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,6 +19,8 @@
 		094902C62FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902C52FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift */; };
 		094902D52FCB89D0003FCBD6 /* League.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D42FCB89D0003FCBD6 /* League.swift */; };
 		094902D82FCB8A00003FCBD6 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D72FCB8A00003FCBD6 /* NetworkService.swift */; };
+		9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */; };
+		9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,7 +57,13 @@
 		094902C52FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoSportsUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		094902D42FCB89D0003FCBD6 /* League.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = League.swift; sourceTree = "<group>"; };
 		094902D72FCB8A00003FCBD6 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
+		9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueTableViewCell.swift; sourceTree = "<group>"; };
+		9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LeagueTableViewCell.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		9F306E872FCCEE22000E5F7B /* Leagues */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Leagues; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		094902992FCB8871003FCBD6 /* Frameworks */ = {
@@ -162,6 +170,7 @@
 		094902D92FCB8A0D003FCBD6 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				9F306E872FCCEE22000E5F7B /* Leagues */,
 				094902A32FCB8871003FCBD6 /* ViewController.swift */,
 			);
 			path = Modules;
@@ -172,6 +181,8 @@
 			children = (
 				094902AD2FCB8874003FCBD6 /* LaunchScreen.storyboard */,
 				094902A52FCB8871003FCBD6 /* Main.storyboard */,
+				9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */,
+				9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -190,6 +201,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9F306E872FCCEE22000E5F7B /* Leagues */,
 			);
 			name = GoSports;
 			productName = GoSports;
@@ -282,6 +296,7 @@
 			files = (
 				094902AF2FCB8874003FCBD6 /* LaunchScreen.storyboard in Resources */,
 				094902AC2FCB8874003FCBD6 /* Assets.xcassets in Resources */,
+				9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */,
 				094902A72FCB8871003FCBD6 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -312,6 +327,7 @@
 				094902AA2FCB8871003FCBD6 /* GoSports.xcdatamodeld in Sources */,
 				094902D52FCB89D0003FCBD6 /* League.swift in Sources */,
 				094902D82FCB8A00003FCBD6 /* NetworkService.swift in Sources */,
+				9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */,
 				094902A22FCB8871003FCBD6 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
