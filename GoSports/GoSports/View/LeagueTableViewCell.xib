@@ -46,6 +46,7 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="leagueContentView" destination="H2p-sc-9uM" id="GrG-C2-Dzn"/>
                 <outlet property="leagueLogo" destination="IOq-IB-UR9" id="KQB-Y9-e9F"/>

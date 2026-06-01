@@ -25,9 +25,9 @@ class LeagueTableViewCell: UITableViewCell {
     private func setupUI() {
         // Clean, shadowed layout on a white background
         selectionStyle = .none
-        backgroundColor = .clear
+//        backgroundColor = .clear
         
-        leagueContentView.backgroundColor = .white
+        leagueContentView.backgroundColor = .green
         leagueContentView.layer.cornerRadius = 12
         leagueContentView.layer.shadowColor = UIColor.black.cgColor
         leagueContentView.layer.shadowOpacity = 0.08
