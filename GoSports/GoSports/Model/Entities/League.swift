@@ -6,3 +6,9 @@
 //
 
 import Foundation
+
+struct League {
+    let key: String
+    let name: String
+    let logo: String
+}
