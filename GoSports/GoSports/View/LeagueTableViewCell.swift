@@ -9,40 +9,52 @@ import UIKit
 
 class LeagueTableViewCell: UITableViewCell {
     
-    @IBOutlet weak var leagueContentView: UIView!
-    @IBOutlet weak var leagueLogo: UIImageView!
+    @IBOutlet weak var leagueImageView: UIImageView!
+    @IBOutlet weak var cardView: UIView!
     
-    @IBOutlet weak var leagueName: UILabel!
+    @IBOutlet weak var leagueNameLabel: UILabel!
     
     static let identifier = "LeagueTableViewCell"
-
+    
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
-        setupUI()
+        setupCell()
     }
     
-    private func setupUI() {
-        // Clean, shadowed layout on a white background
-        selectionStyle = .none
-//        backgroundColor = .clear
+    private func setupCell() {
+        backgroundColor = .clear
+        contentView.backgroundColor = .clear
         
-        leagueContentView.backgroundColor = .green
-        leagueContentView.layer.cornerRadius = 12
-        leagueContentView.layer.shadowColor = UIColor.black.cgColor
-        leagueContentView.layer.shadowOpacity = 0.08
-        leagueContentView.layer.shadowOffset = CGSize(width: 4, height: 4)
-        leagueContentView.layer.shadowRadius = 8
+        // Card styling
+        cardView.layer.cornerRadius = 12
+        cardView.layer.shadowColor = UIColor.black.cgColor
+        cardView.layer.shadowOffset = CGSize(width: 0, height: 2)
+        cardView.layer.shadowRadius = 4
+        cardView.layer.shadowOpacity = 0.1
+        cardView.layer.masksToBounds = false
         
-        // Circular Image Setup
-        leagueLogo.layer.cornerRadius = 84 / 2
-        leagueLogo.clipsToBounds = true
-        leagueLogo.contentMode = .scaleAspectFill
+        // Image styling
+        leagueImageView.layer.cornerRadius = 25
+        leagueImageView.clipsToBounds = true
+        leagueImageView.contentMode = .scaleAspectFill
+        leagueImageView.backgroundColor = .systemGray5
     }
-
+    
+    func configure(with league: League) {
+        self.leagueNameLabel.text = league.name
+        
+        // Set placeholder image - replace with actual image loading
+        if league.logo != nil {
+            // Use SDWebImage or URLSession here
+            self.leagueImageView.image = UIImage(named: league.logo)
+        } else {
+            self.leagueImageView.image = UIImage(named: "Football")
+        }
+    }
+    
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
+        
         // Configure the view for the selected state
     }
     
