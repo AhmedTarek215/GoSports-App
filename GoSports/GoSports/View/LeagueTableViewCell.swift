@@ -9,8 +9,10 @@ import UIKit
 
 class LeagueTableViewCell: UITableViewCell {
     
-    @IBOutlet weak var leagueName: UILabel!
+    @IBOutlet weak var leagueContentView: UIView!
     @IBOutlet weak var leagueLogo: UIImageView!
+    
+    @IBOutlet weak var leagueName: UILabel!
     
     static let identifier = "LeagueTableViewCell"
 
@@ -22,18 +24,18 @@ class LeagueTableViewCell: UITableViewCell {
     
     private func setupUI() {
         // Clean, shadowed layout on a white background
-//        selectionStyle = .none
-//        backgroundColor = .clear
-//        
-//        containerView.backgroundColor = .white
-//        containerView.layer.cornerRadius = 12
-//        containerView.layer.shadowColor = UIColor.black.cgColor
-//        containerView.layer.shadowOpacity = 0.08
-//        containerView.layer.shadowOffset = CGSize(width: 4, height: 4)
-//        containerView.layer.shadowRadius = 8
+        selectionStyle = .none
+        backgroundColor = .clear
+        
+        leagueContentView.backgroundColor = .white
+        leagueContentView.layer.cornerRadius = 12
+        leagueContentView.layer.shadowColor = UIColor.black.cgColor
+        leagueContentView.layer.shadowOpacity = 0.08
+        leagueContentView.layer.shadowOffset = CGSize(width: 4, height: 4)
+        leagueContentView.layer.shadowRadius = 8
         
         // Circular Image Setup
-        leagueLogo.layer.cornerRadius = leagueLogo.frame.height / 2
+        leagueLogo.layer.cornerRadius = 84 / 2
         leagueLogo.clipsToBounds = true
         leagueLogo.contentMode = .scaleAspectFill
     }
