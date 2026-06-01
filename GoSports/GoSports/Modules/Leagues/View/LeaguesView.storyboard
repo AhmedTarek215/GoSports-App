@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DPu-1d-mBV">
-                                <rect key="frame" x="0.0" y="209" width="393" height="609"/>
+                                <rect key="frame" x="8" y="209" width="393" height="609"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="LeagueTableViewCell" id="dvM-kc-1KF" customClass="LeagueTableViewCell" customModule="GoSports" customModuleProvider="target">
@@ -39,10 +39,10 @@
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="L4N-Sf-Szh"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="150" id="WaE-sb-cdZ"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="DPu-1d-mBV" secondAttribute="bottom" id="fha-6O-kQa"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="DPu-1d-mBV" secondAttribute="trailing" id="iM3-u6-UtT"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" constant="8" id="MUN-jZ-cFi"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="Q8q-Ln-UsW"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="8" id="QIp-dy-eZ6"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="150" id="c3M-Ie-AEh"/>
                         </constraints>
                     </view>
                     <connections>
@@ -51,7 +51,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-850" y="52"/>
+            <point key="canvasLocation" x="-1613" y="32"/>
         </scene>
     </scenes>
     <resources>
