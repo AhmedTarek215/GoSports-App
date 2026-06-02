@@ -37,7 +37,6 @@ class LeaguesViewController: UIViewController {
         view.backgroundColor = .systemGray6
         title = "Leagues"
         
-        //        self.tabBarController?.navigationItem.title = "Leagues"
         // Remove back button text
         navigationItem.hidesBackButton = true
         let closeButton = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"),
