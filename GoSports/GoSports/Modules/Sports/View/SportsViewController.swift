@@ -68,7 +68,8 @@ class SportsViewController: UICollectionViewController {
     }
 
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        // Will send the index of the selected item to the presenter 
+        // Will send the index of the selected item to the presenter
+        navigateToLeaguesViewController()
     }
 }
 
@@ -95,7 +96,11 @@ extension SportsViewController: UICollectionViewDelegateFlowLayout {
 
 extension SportsViewController : SportsViewProtocol {
     func navigateToLeaguesViewController() {
+        let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
         
+        let leaguesVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
+        
+        self.navigationController?.pushViewController(leaguesVC, animated: true)
     }
     
     func showNoInternetAlert() {
