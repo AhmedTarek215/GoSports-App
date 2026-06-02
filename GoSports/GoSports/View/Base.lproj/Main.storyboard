@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="mj7-VA-hjY">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="mj7-VA-hjY">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -26,17 +26,46 @@
             </objects>
             <point key="canvasLocation" x="-88" y="4"/>
         </scene>
-        <!--Item 2-->
+        <!--Favorites-->
         <scene sceneID="hFl-ML-hhz">
             <objects>
-                <viewController id="ovk-TM-HhW" sceneMemberID="viewController">
+                <viewController title="Favorites" id="ovk-TM-HhW" customClass="FavoritesViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="sKf-n4-oCC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="SSK-ZV-4EV">
+                                <rect key="frame" x="0.0" y="103" width="393" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="W9k-rZ-2ZG" customClass="LeagueTableViewCell" customModule="GoSports" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="47.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="W9k-rZ-2ZG" id="SU0-az-yW4">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="47.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="ovk-TM-HhW" id="F3R-tx-CNh"/>
+                                    <outlet property="delegate" destination="ovk-TM-HhW" id="x4P-W4-guf"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="N6F-CO-wFP"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="SSK-ZV-4EV" firstAttribute="top" secondItem="N6F-CO-wFP" secondAttribute="top" id="KgC-FC-e8c"/>
+                            <constraint firstItem="N6F-CO-wFP" firstAttribute="trailing" secondItem="SSK-ZV-4EV" secondAttribute="trailing" id="gtT-x0-Ha5"/>
+                            <constraint firstItem="SSK-ZV-4EV" firstAttribute="leading" secondItem="N6F-CO-wFP" secondAttribute="leading" id="ng7-Pq-5TN"/>
+                            <constraint firstItem="N6F-CO-wFP" firstAttribute="bottom" secondItem="SSK-ZV-4EV" secondAttribute="bottom" id="vFg-tO-ZMq"/>
+                        </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" tag="1" title="Item 2" image="star" catalog="system" id="ux7-l1-owY"/>
+                    <tabBarItem key="tabBarItem" tag="1" title="Favorites" image="heart" catalog="system" selectedImage="heart.fill" id="ux7-l1-owY"/>
+                    <connections>
+                        <outlet property="leaguesTableView" destination="SSK-ZV-4EV" id="73H-FT-feh"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Uh4-Qm-edA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -45,7 +74,7 @@
         <!--Sports-->
         <scene sceneID="Dml-hd-5nk">
             <objects>
-                <collectionViewController storyboardIdentifier="SportsViewController" id="OW9-dh-62n" customClass="SportsViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                <collectionViewController storyboardIdentifier="SportsViewController" title="Sports" id="OW9-dh-62n" customClass="SportsViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
                     <collectionView key="view" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="q6e-nK-3jn">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -98,9 +127,10 @@
         </scene>
     </scenes>
     <resources>
+        <image name="heart" catalog="system" width="128" height="107"/>
+        <image name="heart.fill" catalog="system" width="128" height="107"/>
         <image name="sportscourt" catalog="system" width="128" height="83"/>
         <image name="sportscourt.fill" catalog="system" width="128" height="83"/>
-        <image name="star" catalog="system" width="128" height="116"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

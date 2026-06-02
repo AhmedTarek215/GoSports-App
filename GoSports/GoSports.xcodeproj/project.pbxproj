@@ -26,7 +26,6 @@
 		9F248EEE2FCE9B8600AC2148 /* LeaguesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F248EED2FCE9B8600AC2148 /* LeaguesViewController.swift */; };
 		9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */; };
 		9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */; };
-		9FAF83132FCEC80000FABEC7 /* FavortiesView.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9FAF83122FCEC80000FABEC7 /* FavortiesView.storyboard */; };
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -71,7 +70,6 @@
 		9F248EED2FCE9B8600AC2148 /* LeaguesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaguesViewController.swift; sourceTree = "<group>"; };
 		9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueTableViewCell.swift; sourceTree = "<group>"; };
 		9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LeagueTableViewCell.xib; sourceTree = "<group>"; };
-		9FAF83122FCEC80000FABEC7 /* FavortiesView.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = FavortiesView.storyboard; sourceTree = "<group>"; };
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -253,7 +251,6 @@
 		9FAF83112FCEC7E800FABEC7 /* View */ = {
 			isa = PBXGroup;
 			children = (
-				9FAF83122FCEC80000FABEC7 /* FavortiesView.storyboard */,
 				9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */,
 			);
 			path = View;
@@ -363,7 +360,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9FAF83132FCEC80000FABEC7 /* FavortiesView.storyboard in Resources */,
 				094902AF2FCB8874003FCBD6 /* LaunchScreen.storyboard in Resources */,
 				098E93422FCCB44D00FC7E5F /* SportsViewCell.xib in Resources */,
 				9F248EEC2FCE9ABE00AC2148 /* LeaguesView.storyboard in Resources */,
