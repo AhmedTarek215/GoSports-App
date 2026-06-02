@@ -8,7 +8,7 @@
 import Foundation
 
 struct League {
-    let key: String
+    let key: Int
     let name: String
-    let logo: String
+    let logo: String!
 }
