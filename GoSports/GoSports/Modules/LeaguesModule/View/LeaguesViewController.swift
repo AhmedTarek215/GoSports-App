@@ -37,9 +37,17 @@ class LeaguesViewController: UIViewController {
         view.backgroundColor = .systemGray6
         title = "Leagues"
         
-        // Configure navigation bar
-        navigationController?.navigationBar.prefersLargeTitles = true
-        navigationController?.navigationBar.tintColor = .systemBlue
+        //        self.tabBarController?.navigationItem.title = "Leagues"
+        // Remove back button text
+        navigationItem.hidesBackButton = true
+        let closeButton = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"),
+                                          style: .plain,
+                                          target: self,
+                                          action: #selector(closeTapped))
+        navigationItem.leftBarButtonItem = closeButton
+    }
+    @objc func closeTapped() {
+        navigationController?.popViewController(animated: true)
     }
     
     private func setupTableView() {
@@ -55,7 +63,7 @@ class LeaguesViewController: UIViewController {
     }
     
     private func setupSearchBar() {
-        leaguesSearchBar.placeholder = "Search leagues"
+        leaguesSearchBar.placeholder = "Search for league"
         leaguesSearchBar.searchBarStyle = .minimal
         leaguesSearchBar.backgroundColor = .clear
         leaguesSearchBar.barTintColor = .clear
