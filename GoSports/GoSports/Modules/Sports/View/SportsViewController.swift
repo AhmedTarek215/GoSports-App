@@ -68,7 +68,8 @@ class SportsViewController: UICollectionViewController {
     }
 
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        // Will send the index of the selected item to the presenter 
+        // Will send the index of the selected item to the presenter
+        
     }
 }
 

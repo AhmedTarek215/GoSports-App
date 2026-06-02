@@ -17,15 +17,16 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DPu-1d-mBV">
-                                <rect key="frame" x="8" y="209" width="393" height="609"/>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DPu-1d-mBV">
+                                <rect key="frame" x="0.0" y="123" width="393" height="695"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="sectionIndexBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="LeagueTableViewCell" id="dvM-kc-1KF" customClass="LeagueTableViewCell" customModule="GoSports" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="393" height="47.666667938232422"/>
+                                        <rect key="frame" x="0.0" y="50" width="393" height="48"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="dvM-kc-1KF" id="Evc-Rd-2Ur">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="47.666667938232422"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -35,23 +36,37 @@
                                     <outlet property="delegate" destination="Y6W-OH-hqX" id="DaU-7b-fJb"/>
                                 </connections>
                             </tableView>
+                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="tyY-4A-ob5">
+                                <rect key="frame" x="16" y="59" width="361" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="JCV-e7-rVQ"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="m7T-h5-EzW"/>
+                                </connections>
+                            </searchBar>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" constant="8" id="MUN-jZ-cFi"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="Q8q-Ln-UsW"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="8" id="QIp-dy-eZ6"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="150" id="c3M-Ie-AEh"/>
+                            <constraint firstAttribute="trailing" secondItem="DPu-1d-mBV" secondAttribute="trailing" id="AAf-Sk-lOP"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="tyY-4A-ob5" secondAttribute="bottom" constant="8" id="Eon-sB-Bk1"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="LJT-Zt-Jr2"/>
+                            <constraint firstItem="tyY-4A-ob5" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="PX4-5H-ET2"/>
+                            <constraint firstAttribute="trailing" secondItem="tyY-4A-ob5" secondAttribute="trailing" constant="16" id="S9H-RT-96P"/>
+                            <constraint firstItem="tyY-4A-ob5" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="Xwm-nc-Jcn"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="kYv-ky-Eu6"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="leagueSearchBar" destination="tyY-4A-ob5" id="sUP-SI-bpq"/>
                         <outlet property="leaguesTableView" destination="DPu-1d-mBV" id="tus-fV-nlI"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1613" y="32"/>
+            <point key="canvasLocation" x="-1841.9847328244275" y="40.845070422535215"/>
         </scene>
     </scenes>
     <resources>

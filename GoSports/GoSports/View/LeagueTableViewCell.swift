@@ -9,7 +9,8 @@ import UIKit
 
 class LeagueTableViewCell: UITableViewCell {
     
-    @IBOutlet weak var leagueContentView: UIView!
+    
+    @IBOutlet weak var leagueUIView: UIView!
     @IBOutlet weak var leagueLogo: UIImageView!
     
     @IBOutlet weak var leagueName: UILabel!
@@ -19,27 +20,42 @@ class LeagueTableViewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        setupUI()
+        setupTableViewUI()
     }
     
-    private func setupUI() {
-        // Clean, shadowed layout on a white background
-        selectionStyle = .none
+    private func setupTableViewUI() {
         backgroundColor = .clear
+        contentView.backgroundColor = .clear
         
-        leagueContentView.backgroundColor = .white
-        leagueContentView.layer.cornerRadius = 12
-        leagueContentView.layer.shadowColor = UIColor.black.cgColor
-        leagueContentView.layer.shadowOpacity = 0.08
-        leagueContentView.layer.shadowOffset = CGSize(width: 4, height: 4)
-        leagueContentView.layer.shadowRadius = 8
+        leagueUIView.layer.cornerRadius = 12
+        leagueUIView.layer.masksToBounds = false
         
-        // Circular Image Setup
-        leagueLogo.layer.cornerRadius = 84 / 2
+        // Shadow
+        leagueUIView.layer.shadowColor = UIColor.black.cgColor
+        leagueUIView.layer.shadowOffset = CGSize(width: 0, height: 2)
+        leagueUIView.layer.shadowRadius = 4
+        leagueUIView.layer.shadowOpacity = 0.1
+        
+        // League Image View
+        leagueLogo.layer.cornerRadius = 25
         leagueLogo.clipsToBounds = true
         leagueLogo.contentMode = .scaleAspectFill
     }
 
+    func configure(with league: League) {
+        leagueName.text = league.name
+        
+        // Set placeholder image - replace with actual image loading
+        if let imageUrl = league.logo {
+            // Use SDWebImage or URLSession here
+            leagueLogo.image = UIImage(systemName: "Football")
+            leagueLogo.tintColor = .systemBlue
+        } else {
+            leagueLogo.image = UIImage(systemName: "Football")
+            leagueLogo.tintColor = .systemBlue
+        }
+    }
+    
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
 
