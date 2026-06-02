@@ -18,6 +18,7 @@ import UIKit
 class LeaguesViewController: UIViewController {
     
     @IBOutlet weak var leaguesSearchBar: UISearchBar!
+    @IBOutlet weak var emptyLabel: UILabel!
     @IBOutlet weak var leaguesTableView: UITableView!
     
     private var leagues: [League] = []
@@ -30,6 +31,31 @@ class LeaguesViewController: UIViewController {
         setupTableView()
         setupSearchBar()
         loadDummyData()
+        updateEmptyState()
+    }
+    
+    private func updateEmptyState() {
+        if isSearching {
+            if filteredLeagues.isEmpty {
+                emptyLabel.text = "No matching leagues found"
+                emptyLabel.isHidden = false
+                leaguesTableView.isHidden = true
+            } else {
+                emptyLabel.isHidden = true
+                leaguesTableView.isHidden = false
+            }
+            
+        } else {
+            if leagues.isEmpty {
+                emptyLabel.text = "No leagues available"
+                emptyLabel.isHidden = false
+                leaguesTableView.isHidden = true
+            } else {
+                emptyLabel.isHidden = true
+                leaguesTableView.isHidden = false
+            }
+        }
+        leaguesTableView.reloadData()
     }
     
     // MARK: - UI Setup
@@ -141,7 +167,8 @@ extension LeaguesViewController: UISearchBarDelegate {
             isSearching = true
             filteredLeagues = leagues.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
         }
-        leaguesTableView.reloadData()
+        updateEmptyState()
+//        leaguesTableView.reloadData()
     }
     
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
