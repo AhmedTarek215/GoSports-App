@@ -22,18 +22,17 @@ class SportsViewController: UICollectionViewController {
         
         presenter = SportsPresenter(self)
         
-        self.configNavigationController()
         self.registerCell()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.tabBarController?.navigationItem.title = "Sports"
     }
     
     func registerCell() {
         let nib = UINib(nibName: "SportsViewCell", bundle: nil)
         collectionView.register(nib, forCellWithReuseIdentifier: reuseIdentifier)
-    }
-    
-    func configNavigationController() {
-        self.tabBarController?.navigationItem.title = "Sports"
-        self.tabBarController?.navigationItem.hidesBackButton = true
     }
 
     // MARK: UICollectionViewDataSource

@@ -17,15 +17,21 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DPu-1d-mBV">
-                                <rect key="frame" x="8" y="209" width="393" height="609"/>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" enabled="NO" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iM8-CP-Qln">
+                                <rect key="frame" x="16" y="416.33333333333331" width="361" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DPu-1d-mBV">
+                                <rect key="frame" x="0.0" y="123" width="393" height="695"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="LeagueTableViewCell" id="dvM-kc-1KF" customClass="LeagueTableViewCell" customModule="GoSports" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="393" height="47.666667938232422"/>
+                                        <rect key="frame" x="0.0" y="50" width="393" height="48"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="dvM-kc-1KF" id="Evc-Rd-2Ur">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="47.666667938232422"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -35,17 +41,36 @@
                                     <outlet property="delegate" destination="Y6W-OH-hqX" id="DaU-7b-fJb"/>
                                 </connections>
                             </tableView>
+                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="CEI-Qb-hPc">
+                                <rect key="frame" x="16" y="59" width="361" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="WfC-We-ges"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="te9-Ap-i5Z"/>
+                                </connections>
+                            </searchBar>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" constant="8" id="MUN-jZ-cFi"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="Q8q-Ln-UsW"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="8" id="QIp-dy-eZ6"/>
-                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="150" id="c3M-Ie-AEh"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="3S6-pM-x1u"/>
+                            <constraint firstItem="CEI-Qb-hPc" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="5W3-Ev-bV7"/>
+                            <constraint firstItem="iM8-CP-Qln" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="9Bd-63-oSz"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="top" secondItem="CEI-Qb-hPc" secondAttribute="bottom" constant="8" id="LLT-In-Hlb"/>
+                            <constraint firstAttribute="trailing" secondItem="CEI-Qb-hPc" secondAttribute="trailing" constant="16" id="QLD-L1-RBh"/>
+                            <constraint firstItem="iM8-CP-Qln" firstAttribute="centerY" secondItem="5EZ-qb-Rvc" secondAttribute="centerY" id="afk-Kx-Kzs"/>
+                            <constraint firstItem="DPu-1d-mBV" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="hFX-Gv-LAE"/>
+                            <constraint firstItem="iM8-CP-Qln" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="kS6-gi-56S"/>
+                            <constraint firstItem="CEI-Qb-hPc" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="ozz-z6-NMa"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="iM8-CP-Qln" secondAttribute="trailing" constant="16" id="tv6-kj-Fi8"/>
+                            <constraint firstAttribute="trailing" secondItem="DPu-1d-mBV" secondAttribute="trailing" id="yDv-LZ-pDu"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="emptyLabel" destination="iM8-CP-Qln" id="uCX-WJ-eSl"/>
+                        <outlet property="leaguesSearchBar" destination="CEI-Qb-hPc" id="wEp-Fa-STH"/>
                         <outlet property="leaguesTableView" destination="DPu-1d-mBV" id="tus-fV-nlI"/>
                     </connections>
                 </viewController>
@@ -55,6 +80,9 @@
         </scene>
     </scenes>
     <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
