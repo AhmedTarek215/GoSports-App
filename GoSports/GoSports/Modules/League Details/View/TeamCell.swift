@@ -21,7 +21,7 @@ class TeamCell: UICollectionViewCell {
     }
     
     func decorateCell() {
-        teamLogoView.layer.cornerRadius = 999
+        teamLogoView.layer.cornerRadius = 12
         teamLogoView.layer.masksToBounds = true
     }
     

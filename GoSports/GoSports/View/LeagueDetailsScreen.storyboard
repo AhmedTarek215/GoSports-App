@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--League Details View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="LeagueDetailsViewController" id="Y6W-OH-hqX" customClass="LeagueDetailsViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="95d-EX-rGk">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="127"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="0zn-2X-O3J">
+                                        <rect key="frame" x="16" y="75" width="34" height="32.666666666666671"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="34" id="S21-4Z-lhM"/>
+                                            <constraint firstAttribute="width" constant="34" id="bwl-pf-jgU"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4fr-PW-E1i">
+                                        <rect key="frame" x="62" y="76" width="271" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="miS-tl-9QK">
+                                        <rect key="frame" x="345" y="75" width="32" height="32"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="32" id="HfT-x5-BkV"/>
+                                            <constraint firstAttribute="height" constant="32" id="TZZ-U0-whY"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Button" image="heart-regular"/>
+                                        <state key="selected" image="heart-solid"/>
+                                        <connections>
+                                            <action selector="favoriteBtnPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="5CP-cp-Kww"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="0.60490957249999999" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="0zn-2X-O3J" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="top" constant="74" id="65x-dl-3qc"/>
+                                    <constraint firstItem="miS-tl-9QK" firstAttribute="centerY" secondItem="4fr-PW-E1i" secondAttribute="centerY" id="6dk-W9-ecu"/>
+                                    <constraint firstAttribute="height" constant="127" id="Bcp-cN-fWL"/>
+                                    <constraint firstItem="miS-tl-9QK" firstAttribute="leading" secondItem="4fr-PW-E1i" secondAttribute="trailing" constant="12" id="CT6-RU-6C4"/>
+                                    <constraint firstItem="0zn-2X-O3J" firstAttribute="leading" secondItem="95d-EX-rGk" secondAttribute="leading" constant="16" id="FnW-R2-zay"/>
+                                    <constraint firstItem="4fr-PW-E1i" firstAttribute="leading" secondItem="0zn-2X-O3J" secondAttribute="trailing" constant="12" id="RhO-fZ-uyp"/>
+                                    <constraint firstItem="4fr-PW-E1i" firstAttribute="centerY" secondItem="0zn-2X-O3J" secondAttribute="centerY" id="YlI-ch-9Tu"/>
+                                    <constraint firstAttribute="trailing" secondItem="miS-tl-9QK" secondAttribute="trailing" constant="16" id="ZKN-X9-tus"/>
+                                </constraints>
+                            </view>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="0Pd-gF-qdZ">
+                                <rect key="frame" x="0.0" y="127" width="393" height="691"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="0Zn-Wu-Fqy">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="UpcomingEventsCell" id="2ls-Pb-wUQ" customClass="UpcomingEventsCell" customModule="GoSports" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="4BL-Jc-TAd">
+                                            <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </collectionViewCellContentView>
+                                    </collectionViewCell>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="TeamCell" id="ozE-1w-Kn9" customClass="TeamCell" customModule="GoSports" customModuleProvider="target">
+                                        <rect key="frame" x="265" y="0.0" width="128" height="128"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="d9U-1j-waC">
+                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </collectionViewCellContentView>
+                                    </collectionViewCell>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="LatestEventsCell" id="DTw-qF-ewR" customClass="LatestEventsCell" customModule="GoSports" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="138" width="128" height="128"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="OKo-rJ-ToZ">
+                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </collectionViewCellContentView>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="Y6W-OH-hqX" id="inz-nQ-sbg"/>
+                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="uYB-Oc-wYo"/>
+                                </connections>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemGray6Color"/>
+                        <constraints>
+                            <constraint firstItem="95d-EX-rGk" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="Dcn-vR-t43"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="0Pd-gF-qdZ" secondAttribute="bottom" id="E12-mM-I5u"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="95d-EX-rGk" secondAttribute="trailing" id="M5c-3N-CNd"/>
+                            <constraint firstItem="0Pd-gF-qdZ" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="OYU-Fo-HzY"/>
+                            <constraint firstItem="95d-EX-rGk" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="ZQS-RK-z5s"/>
+                            <constraint firstItem="0Pd-gF-qdZ" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="bottom" id="cxZ-fH-qfy"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="0Pd-gF-qdZ" secondAttribute="trailing" id="xQW-JD-s1c"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="backGroundView" destination="95d-EX-rGk" id="LFA-6a-VAf"/>
+                        <outlet property="detailsCollectionView" destination="0Pd-gF-qdZ" id="RdJ-DD-Q2q"/>
+                        <outlet property="leagueLabel" destination="4fr-PW-E1i" id="0zN-JO-hoR"/>
+                        <outlet property="leagueLogo" destination="0zn-2X-O3J" id="lYS-fQ-A32"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="70.992366412213741" y="-34.507042253521128"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="heart-regular" width="640" height="640"/>
+        <image name="heart-solid" width="640" height="640"/>
+        <image name="square.and.arrow.up.circle" catalog="system" width="128" height="123"/>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

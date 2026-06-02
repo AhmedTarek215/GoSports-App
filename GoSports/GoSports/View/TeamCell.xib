@@ -25,7 +25,7 @@
                                 <rect key="frame" x="12" y="13" width="56" height="54.666666666666671"/>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemFillColor"/>
+                        <color key="backgroundColor" systemColor="systemGray5Color"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="Jaw-cH-hdW" secondAttribute="trailing" constant="12" id="3HI-eH-2qa"/>
                             <constraint firstItem="Jaw-cH-hdW" firstAttribute="leading" secondItem="qY8-0P-XaP" secondAttribute="leading" constant="12" id="G5z-uL-ziv"/>
@@ -57,16 +57,16 @@
             <size key="customSize" width="80" height="105"/>
             <connections>
                 <outlet property="teamLabel" destination="ka4-NZ-R4k" id="juQ-Yl-jla"/>
-                <outlet property="teamLogo" destination="Jaw-cH-hdW" id="z97-rc-9Kg"/>
-                <outlet property="teamLogoView" destination="qY8-0P-XaP" id="mbF-J9-Znp"/>
+                <outlet property="teamLogo" destination="Jaw-cH-hdW" id="s99-m4-vfx"/>
+                <outlet property="teamLogoView" destination="qY8-0P-XaP" id="14W-7d-Bqb"/>
             </connections>
             <point key="canvasLocation" x="129.7709923664122" y="8.0985915492957758"/>
         </collectionViewCell>
     </objects>
     <resources>
         <image name="square.and.arrow.up.circle" catalog="system" width="128" height="123"/>
-        <systemColor name="systemFillColor">
-            <color red="0.47058823529999999" green="0.47058823529999999" blue="0.50196078430000002" alpha="0.20000000000000001" colorSpace="custom" customColorSpace="sRGB"/>
+        <systemColor name="systemGray5Color">
+            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

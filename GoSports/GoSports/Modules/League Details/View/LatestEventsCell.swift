@@ -32,17 +32,12 @@ class LatestEventsCell: UICollectionViewCell {
     }
 
     func decorateCell() {
-        awayTeamView.layer.cornerRadius = 999
+        awayTeamView.layer.cornerRadius = 12
         awayTeamView.layer.masksToBounds = true
         
-        awayTeamLogo.layer.cornerRadius = 999
-        awayTeamLogo.layer.masksToBounds = true
-        
-        homeTeamView.layer.cornerRadius = 999
+        homeTeamView.layer.cornerRadius = 12
         homeTeamView.layer.masksToBounds = true
         
-        homeTeamLogo.layer.cornerRadius = 999
-        homeTeamLogo.layer.masksToBounds = true
     }
     
     func configureCell() {

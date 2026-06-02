@@ -24,6 +24,8 @@
 		09779A662FCE241100289244 /* TeamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09779A642FCE241100289244 /* TeamCell.swift */; };
 		09779A672FCE241100289244 /* TeamCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 09779A652FCE241100289244 /* TeamCell.xib */; };
 		097952DB2FCE5D0B00F58A3D /* LatestEventsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097952DA2FCE5D0B00F58A3D /* LatestEventsCell.swift */; };
+		097CCD0E2FCF229000D81102 /* LeagueDetailsScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 097CCD0D2FCF229000D81102 /* LeagueDetailsScreen.storyboard */; };
+		097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */; };
 		098E933C2FCCB3DA00FC7E5F /* SportsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933B2FCCB3DA00FC7E5F /* SportsViewController.swift */; };
 		098E933E2FCCB41400FC7E5F /* SportsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */; };
 		098E93412FCCB44D00FC7E5F /* SportsViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */; };
@@ -73,6 +75,8 @@
 		09779A642FCE241100289244 /* TeamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamCell.swift; sourceTree = "<group>"; };
 		09779A652FCE241100289244 /* TeamCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TeamCell.xib; sourceTree = "<group>"; };
 		097952DA2FCE5D0B00F58A3D /* LatestEventsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatestEventsCell.swift; sourceTree = "<group>"; };
+		097CCD0D2FCF229000D81102 /* LeagueDetailsScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LeagueDetailsScreen.storyboard; sourceTree = "<group>"; };
+		097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueDetailsViewController.swift; sourceTree = "<group>"; };
 		098E933B2FCCB3DA00FC7E5F /* SportsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsViewController.swift; sourceTree = "<group>"; };
 		098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsPresenter.swift; sourceTree = "<group>"; };
 		098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsViewCell.swift; sourceTree = "<group>"; };
@@ -206,6 +210,7 @@
 				094902A52FCB8871003FCBD6 /* Main.storyboard */,
 				9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */,
 				9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */,
+				097CCD0D2FCF229000D81102 /* LeagueDetailsScreen.storyboard */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -225,6 +230,7 @@
 				09779A5B2FCE236B00289244 /* UpcomingEventsCell.swift */,
 				09779A642FCE241100289244 /* TeamCell.swift */,
 				097952DA2FCE5D0B00F58A3D /* LatestEventsCell.swift */,
+				097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -389,6 +395,7 @@
 				094902AC2FCB8874003FCBD6 /* Assets.xcassets in Resources */,
 				09779A5E2FCE236B00289244 /* UpcomingEventsCell.xib in Resources */,
 				9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */,
+				097CCD0E2FCF229000D81102 /* LeagueDetailsScreen.storyboard in Resources */,
 				094902A72FCB8871003FCBD6 /* Main.storyboard in Resources */,
 				09779A672FCE241100289244 /* TeamCell.xib in Resources */,
 				09779A622FCE23B900289244 /* LatestEventsCell.xib in Resources */,
@@ -428,6 +435,7 @@
 				9F248EEE2FCE9B8600AC2148 /* LeaguesViewController.swift in Sources */,
 				097952DB2FCE5D0B00F58A3D /* LatestEventsCell.swift in Sources */,
 				9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */,
+				097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */,
 				094902A22FCB8871003FCBD6 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

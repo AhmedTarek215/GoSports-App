@@ -96,11 +96,11 @@ extension SportsViewController: UICollectionViewDelegateFlowLayout {
 
 extension SportsViewController : SportsViewProtocol {
     func navigateToLeaguesViewController() {
-        let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
+        let storybaord = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
         
-        let leaguesVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
+        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController")
         
-        self.navigationController?.pushViewController(leaguesVC, animated: true)
+        self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
     }
     
     func showNoInternetAlert() {
