@@ -153,6 +153,14 @@ extension LeaguesViewController: UITableViewDelegate, UITableViewDataSource {
         88 // 80 + 8 spacing
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let storybaord = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
+        
+        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController")
+        
+        self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
+    }
+    
     
 }
 

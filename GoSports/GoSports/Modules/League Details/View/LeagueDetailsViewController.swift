@@ -7,7 +7,7 @@
 
 import UIKit
 
-class LeagueDetailsViewController: UIViewController {
+class LeagueDetailsViewController: UIViewController, UIGestureRecognizerDelegate {
 
     @IBOutlet weak var leagueLabel: UILabel!
     @IBOutlet weak var leagueLogo: UIImageView!
@@ -26,6 +26,8 @@ class LeagueDetailsViewController: UIViewController {
         super.viewWillAppear(animated)
 
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
+        // Re-enable the swipe gesture
+        navigationController?.interactivePopGestureRecognizer?.delegate = self
     }
 
     

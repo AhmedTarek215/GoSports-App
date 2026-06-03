@@ -95,9 +95,9 @@ extension SportsViewController: UICollectionViewDelegateFlowLayout {
 
 extension SportsViewController : SportsViewProtocol {
     func navigateToLeaguesViewController() {
-        let storybaord = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
+        let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
         
-        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController")
+        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
         
         self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
     }
