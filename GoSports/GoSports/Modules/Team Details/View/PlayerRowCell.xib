@@ -52,8 +52,8 @@
                             <constraint firstAttribute="trailing" secondItem="P1Z-63-cH8" secondAttribute="trailing" constant="16" id="3wm-HN-huy"/>
                             <constraint firstItem="NeN-l1-fgu" firstAttribute="leading" secondItem="HPN-pc-ooZ" secondAttribute="leading" constant="12" id="8gC-Va-fyN"/>
                             <constraint firstItem="0YZ-2i-HaW" firstAttribute="leading" secondItem="NeN-l1-fgu" secondAttribute="trailing" constant="16" id="GGR-Na-Ual"/>
+                            <constraint firstItem="P1Z-63-cH8" firstAttribute="centerY" secondItem="HPN-pc-ooZ" secondAttribute="centerY" id="MFQ-UV-NbG"/>
                             <constraint firstItem="Xlj-gT-vc2" firstAttribute="top" secondItem="0YZ-2i-HaW" secondAttribute="bottom" constant="12" id="UIZ-tk-ykb"/>
-                            <constraint firstItem="P1Z-63-cH8" firstAttribute="centerY" secondItem="HPN-pc-ooZ" secondAttribute="centerY" id="gB9-4V-2sv"/>
                             <constraint firstItem="Xlj-gT-vc2" firstAttribute="leading" secondItem="NeN-l1-fgu" secondAttribute="trailing" constant="16" id="gaL-tG-V7W"/>
                             <constraint firstItem="0YZ-2i-HaW" firstAttribute="top" secondItem="HPN-pc-ooZ" secondAttribute="top" constant="16" id="uVt-dU-Kfz"/>
                             <constraint firstItem="NeN-l1-fgu" firstAttribute="centerY" secondItem="HPN-pc-ooZ" secondAttribute="centerY" id="yHX-55-CrU"/>
@@ -81,13 +81,13 @@
     <resources>
         <image name="person.crop.circle" catalog="system" width="128" height="123"/>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
