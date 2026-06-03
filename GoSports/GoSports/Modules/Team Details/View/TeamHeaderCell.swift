@@ -33,11 +33,7 @@ class TeamHeaderCell: UITableViewCell {
         cardView.layer.shadowOpacity = 0.1
         cardView.layer.masksToBounds = false
         
-        // Image styling
-        teamLogoImageView.layer.cornerRadius = 25
-        teamLogoImageView.clipsToBounds = true
-        teamLogoImageView.contentMode = .scaleAspectFill
-        teamLogoImageView.backgroundColor = .systemGray5
+        
     }
     
     func configure(with team: Team) {

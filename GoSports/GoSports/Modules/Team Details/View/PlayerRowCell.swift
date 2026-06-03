@@ -35,7 +35,7 @@ class PlayerRowCell: UITableViewCell {
         cardView.layer.masksToBounds = false
         
         // Player photo styling
-        playerPhotoImageView.layer.cornerRadius = 25
+        playerPhotoImageView.layer.cornerRadius = 16
         playerPhotoImageView.clipsToBounds = true
         playerPhotoImageView.contentMode = .scaleAspectFill
         playerPhotoImageView.backgroundColor = .systemGray5

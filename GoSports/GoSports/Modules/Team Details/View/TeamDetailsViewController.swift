@@ -18,9 +18,9 @@ class TeamDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        loadData()
         setupUI()
         setupTableView()
-        loadData()
         
         if players.isEmpty {
             noPlayersLabel.text = "No Players Available"
@@ -33,7 +33,7 @@ class TeamDetailsViewController: UIViewController {
         view.backgroundColor = .systemGray6
         title = team?.name ?? "Team Details"
         
-        
+        navigationItem.hidesBackButton = true
     }
     
     private func setupTableView() {
@@ -133,7 +133,7 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        indexPath.section == 0 ? 160 : 96
+        indexPath.section == 0 ? 308 : 96
     }
     
 }
