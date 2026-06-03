@@ -34,7 +34,7 @@ class LeagueTableViewCell: UITableViewCell {
         cardView.layer.masksToBounds = false
         
         // Image styling
-        leagueImageView.layer.cornerRadius = 25
+        leagueImageView.layer.cornerRadius = 30
         leagueImageView.clipsToBounds = true
         leagueImageView.contentMode = .scaleAspectFill
         leagueImageView.backgroundColor = .systemGray5

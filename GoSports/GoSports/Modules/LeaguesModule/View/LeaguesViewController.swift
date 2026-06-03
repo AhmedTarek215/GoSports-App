@@ -65,14 +65,6 @@ class LeaguesViewController: UIViewController {
         
         // Remove back button text
         navigationItem.hidesBackButton = true
-        let closeButton = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"),
-                                          style: .plain,
-                                          target: self,
-                                          action: #selector(closeTapped))
-        navigationItem.leftBarButtonItem = closeButton
-    }
-    @objc func closeTapped() {
-        navigationController?.popViewController(animated: true)
     }
     
     private func setupTableView() {
@@ -151,6 +143,14 @@ extension LeaguesViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         88 // 80 + 8 spacing
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let storybaord = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
+        
+        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController")
+        
+        self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
     }
     
     
