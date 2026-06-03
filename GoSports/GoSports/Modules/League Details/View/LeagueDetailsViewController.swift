@@ -32,6 +32,7 @@ class LeagueDetailsViewController: UIViewController {
 
     
     @IBAction func favoriteBtnPressed(_ sender: Any) {
+        print("Favorite Pressed")
     }
     
 }
