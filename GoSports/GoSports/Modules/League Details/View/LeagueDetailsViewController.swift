@@ -7,7 +7,7 @@
 
 import UIKit
 
-class LeagueDetailsViewController: UIViewController, UIGestureRecognizerDelegate {
+class LeagueDetailsViewController: UIViewController {
 
     @IBOutlet weak var leagueLabel: UILabel!
     @IBOutlet weak var leagueLogo: UIImageView!
@@ -25,9 +25,9 @@ class LeagueDetailsViewController: UIViewController, UIGestureRecognizerDelegate
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
-        self.navigationController?.setNavigationBarHidden(true, animated: animated)
-        // Re-enable the swipe gesture
-        navigationController?.interactivePopGestureRecognizer?.delegate = self
+        // Remove back button and re-enable swipe gesture
+        title = ""
+        navigationItem.hidesBackButton = true
     }
 
     

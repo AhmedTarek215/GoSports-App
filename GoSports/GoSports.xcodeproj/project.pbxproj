@@ -36,6 +36,7 @@
 		9F248EEE2FCE9B8600AC2148 /* LeaguesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F248EED2FCE9B8600AC2148 /* LeaguesViewController.swift */; };
 		9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */; };
 		9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */; };
+		9F5BA0662FD003C100A991EB /* SwipeNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5BA0652FD003C100A991EB /* SwipeNavigationController.swift */; };
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -90,6 +91,7 @@
 		9F248EED2FCE9B8600AC2148 /* LeaguesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaguesViewController.swift; sourceTree = "<group>"; };
 		9F306E8D2FCCF21B000E5F7B /* LeagueTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueTableViewCell.swift; sourceTree = "<group>"; };
 		9F306E8E2FCCF21B000E5F7B /* LeagueTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LeagueTableViewCell.xib; sourceTree = "<group>"; };
+		9F5BA0652FD003C100A991EB /* SwipeNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeNavigationController.swift; sourceTree = "<group>"; };
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -141,6 +143,7 @@
 		0949029E2FCB8871003FCBD6 /* GoSports */ = {
 			isa = PBXGroup;
 			children = (
+				9F5BA0652FD003C100A991EB /* SwipeNavigationController.swift */,
 				094902DA2FCB8A35003FCBD6 /* View */,
 				094902D92FCB8A0D003FCBD6 /* Modules */,
 				094902D22FCB89AE003FCBD6 /* Model */,
@@ -451,6 +454,7 @@
 			files = (
 				098E933E2FCCB41400FC7E5F /* SportsPresenter.swift in Sources */,
 				094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */,
+				9F5BA0662FD003C100A991EB /* SwipeNavigationController.swift in Sources */,
 				094902AA2FCB8871003FCBD6 /* GoSports.xcdatamodeld in Sources */,
 				094902D52FCB89D0003FCBD6 /* League.swift in Sources */,
 				09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */,

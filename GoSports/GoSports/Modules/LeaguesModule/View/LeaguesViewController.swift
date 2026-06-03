@@ -65,15 +65,15 @@ class LeaguesViewController: UIViewController {
         
         // Remove back button text
         navigationItem.hidesBackButton = true
-        let closeButton = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"),
-                                          style: .plain,
-                                          target: self,
-                                          action: #selector(closeTapped))
-        navigationItem.leftBarButtonItem = closeButton
+//        let closeButton = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"),
+//                                          style: .plain,
+//                                          target: self,
+//                                          action: #selector(closeTapped))
+//        navigationItem.leftBarButtonItem = closeButton
     }
-    @objc func closeTapped() {
-        navigationController?.popViewController(animated: true)
-    }
+//    @objc func closeTapped() {
+//        navigationController?.popViewController(animated: true)
+//    }
     
     private func setupTableView() {
         leaguesTableView.backgroundColor = .clear
