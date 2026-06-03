@@ -42,11 +42,9 @@ class TeamHeaderCell: UITableViewCell {
     
     func configure(with team: Team) {
         teamNameLabel.text = team.name
-        coachLabel.text = "🇬🇧 Coach: \(team.coach)"
+        coachLabel.text = "Coach: \(team.coach)"
         leagueLabel.text = team.league.uppercased()
         countryLabel.text = team.country.uppercased()
-        
-        // Set placeholder image
         teamLogoImageView.image = UIImage(systemName: "sportscourt.fill")
         teamLogoImageView.tintColor = .systemBlue
     }

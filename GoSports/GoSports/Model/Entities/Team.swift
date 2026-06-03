@@ -9,7 +9,7 @@
 import UIKit
 
 struct Team {
-    let id: String
+    let id: Int?
     let name: String
     let logo: String?
     let coach: String

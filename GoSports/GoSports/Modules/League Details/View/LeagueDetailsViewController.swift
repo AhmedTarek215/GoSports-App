@@ -89,6 +89,18 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
         
         return UICollectionReusableView()
     }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        if indexPath.section == 1 { // team section
+            let storybaord = UIStoryboard(name: "TeamDetailsView", bundle: nil)
+            
+            let teamDetailsVC = storybaord.instantiateViewController(withIdentifier: "TeamDetailsViewController")
+            
+            navigationController?.pushViewController(teamDetailsVC, animated: true)
+        }
+        
+    }
 }
 
 

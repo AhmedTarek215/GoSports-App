@@ -41,8 +41,8 @@ class PlayerRowCell: UITableViewCell {
         playerPhotoImageView.backgroundColor = .systemGray5
         
         // Number label styling
-        numberLabel.font = .systemFont(ofSize: 24, weight: .bold)
-        numberLabel.textColor = .systemBlue
+//        numberLabel.font = .systemFont(ofSize: 24, weight: .bold)
+//        numberLabel.textColor = .systemBlue
         numberLabel.textAlignment = .center
     }
     
@@ -51,15 +51,8 @@ class PlayerRowCell: UITableViewCell {
         playerNameLabel.text = player.name
         positionLabel.text = player.position
         
-        // Set player photo - placeholder for now
-        if let imageUrl = player.imageUrl {
-            // Load image from URL (you can use SDWebImage or URLSession)
-            playerPhotoImageView.image = UIImage(systemName: "person.circle.fill")
-            playerPhotoImageView.tintColor = .systemGray2
-        } else {
-            // Placeholder image
-            playerPhotoImageView.image = UIImage(systemName: "person.circle.fill")
-            playerPhotoImageView.tintColor = .systemGray2
-        }
+        // Set player photo placeholder
+        playerPhotoImageView.image = UIImage(systemName: "person.circle.fill")
+        playerPhotoImageView.tintColor = .systemGray2
     }
 }

@@ -43,6 +43,8 @@
 		9F5BA0702FD00A7E00A991EB /* TeamHeaderCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F5BA06E2FD00A7E00A991EB /* TeamHeaderCell.xib */; };
 		9F5BA0732FD0129C00A991EB /* PlayerRowCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5BA0712FD0129C00A991EB /* PlayerRowCell.swift */; };
 		9F5BA0742FD0129C00A991EB /* PlayerRowCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F5BA0722FD0129C00A991EB /* PlayerRowCell.xib */; };
+		9F5BA0762FD0217A00A991EB /* TeamDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5BA0752FD0217A00A991EB /* TeamDetailsViewController.swift */; };
+		9F5BA0782FD0219700A991EB /* TeamDetailsView.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */; };
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -104,6 +106,8 @@
 		9F5BA06E2FD00A7E00A991EB /* TeamHeaderCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TeamHeaderCell.xib; sourceTree = "<group>"; };
 		9F5BA0712FD0129C00A991EB /* PlayerRowCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerRowCell.swift; sourceTree = "<group>"; };
 		9F5BA0722FD0129C00A991EB /* PlayerRowCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PlayerRowCell.xib; sourceTree = "<group>"; };
+		9F5BA0752FD0217A00A991EB /* TeamDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamDetailsViewController.swift; sourceTree = "<group>"; };
+		9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = TeamDetailsView.storyboard; sourceTree = "<group>"; };
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -327,6 +331,8 @@
 				9F5BA06E2FD00A7E00A991EB /* TeamHeaderCell.xib */,
 				9F5BA0712FD0129C00A991EB /* PlayerRowCell.swift */,
 				9F5BA0722FD0129C00A991EB /* PlayerRowCell.xib */,
+				9F5BA0752FD0217A00A991EB /* TeamDetailsViewController.swift */,
+				9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -460,6 +466,7 @@
 				09779A5E2FCE236B00289244 /* UpcomingEventsCell.xib in Resources */,
 				9F306E902FCCF21B000E5F7B /* LeagueTableViewCell.xib in Resources */,
 				097CCD0E2FCF229000D81102 /* LeagueDetailsScreen.storyboard in Resources */,
+				9F5BA0782FD0219700A991EB /* TeamDetailsView.storyboard in Resources */,
 				094902A72FCB8871003FCBD6 /* Main.storyboard in Resources */,
 				09779A672FCE241100289244 /* TeamCell.xib in Resources */,
 				09779A622FCE23B900289244 /* LatestEventsCell.xib in Resources */,
@@ -506,6 +513,7 @@
 				9F5BA06F2FD00A7E00A991EB /* TeamHeaderCell.swift in Sources */,
 				9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */,
 				9F5BA0732FD0129C00A991EB /* PlayerRowCell.swift in Sources */,
+				9F5BA0762FD0217A00A991EB /* TeamDetailsViewController.swift in Sources */,
 				9F5BA06A2FD0060200A991EB /* Player.swift in Sources */,
 				097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */,
 				094902A22FCB8871003FCBD6 /* SceneDelegate.swift in Sources */,

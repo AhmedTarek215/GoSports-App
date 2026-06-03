@@ -9,7 +9,7 @@
 import UIKit
 
 struct Player {
-    let id: String
+    let id: String?
     let name: String
     let number: String
     let position: String

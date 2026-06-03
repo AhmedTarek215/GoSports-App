@@ -21,8 +21,8 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7L8-Cv-T4w">
                         <rect key="frame" x="0.0" y="0.0" width="400" height="140"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Y9d-z7-jbk">
-                                <rect key="frame" x="16" y="16" width="60" height="60"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sportscourt.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Y9d-z7-jbk">
+                                <rect key="frame" x="16" y="17.666666666666664" width="60" height="56.999999999999993"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="60" id="P56-iJ-BaQ"/>
                                     <constraint firstAttribute="height" constant="60" id="zi1-lD-rbs"/>
@@ -90,13 +90,14 @@
                 <outlet property="coachLabel" destination="uZ6-8F-gtc" id="hqy-Cv-KL3"/>
                 <outlet property="countryLabel" destination="PcD-Kt-fMt" id="lbf-EP-4De"/>
                 <outlet property="leagueLabel" destination="Dvh-xA-icD" id="ATQ-Ih-7sc"/>
-                <outlet property="teamImageView" destination="Y9d-z7-jbk" id="QCU-Nz-4Mw"/>
+                <outlet property="teamLogoImageView" destination="Y9d-z7-jbk" id="Mj1-FE-CR9"/>
                 <outlet property="teamNameLabel" destination="Q42-Mc-RYe" id="Ppm-1m-OAm"/>
             </connections>
-            <point key="canvasLocation" x="-188" y="-17"/>
+            <point key="canvasLocation" x="-389" y="6"/>
         </tableViewCell>
     </objects>
     <resources>
+        <image name="sportscourt.fill" catalog="system" width="128" height="83"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
