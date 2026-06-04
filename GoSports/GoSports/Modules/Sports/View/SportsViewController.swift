@@ -8,7 +8,7 @@
 import UIKit
 
 protocol SportsViewProtocol : AnyObject {
-    func navigateToLeaguesViewController() // Will take an array of leagues and pass it to the leagues view controller
+    func navigateToLeaguesViewController(sportType: SportType)
     func showNoInternetAlert()
 }
 
@@ -20,7 +20,7 @@ class SportsViewController: UICollectionViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        presenter = SportsPresenter(self)
+        presenter = SportsPresenter(view: self, networkService: NetworkService())
         
         self.registerCell()
     }
@@ -67,8 +67,9 @@ class SportsViewController: UICollectionViewController {
     }
 
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        // Will send the index of the selected item to the presenter
-        navigateToLeaguesViewController()
+        
+        presenter?.didSelectSport(atIndex: indexPath.item)
+        
     }
 }
 
@@ -94,15 +95,24 @@ extension SportsViewController: UICollectionViewDelegateFlowLayout {
 }
 
 extension SportsViewController : SportsViewProtocol {
-    func navigateToLeaguesViewController() {
+    func navigateToLeaguesViewController(sportType: SportType) {
         let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
         
         let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
+        
+        // don't forget here to assign the sportsType to the variable in the your view to send it to the presenter 
         
         self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
     }
     
     func showNoInternetAlert() {
+        let alert = UIAlertController(title: "No Internet", message: "Please check your internet connection", preferredStyle: .alert)
+        
+        let okBtn = UIAlertAction(title: "OK", style: .default, handler: nil)
+        
+        alert.addAction(okBtn)
+        
+        self.present(alert, animated: true, completion: nil)
         
     }
 }
