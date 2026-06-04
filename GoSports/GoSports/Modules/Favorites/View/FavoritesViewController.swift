@@ -23,7 +23,7 @@ class FavoritesViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
         setupTableView()
-        loadDummyData()
+        //loadDummyData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -49,25 +49,25 @@ class FavoritesViewController: UIViewController {
         
     }
     
-    private func loadDummyData() {
-        footballLeagues = [
-            League(key: 1,name: "NBA",logo: "Football"),
-            League(key: 1,name: "NFL",logo: "Football"),
-            League(key: 1,name: "MLB",logo: "Football"),
-            League(key: 1,name: "NHL",logo: "Football"),
-            League(key: 1,name: "UEFA Champions League",logo: "Football")
-        ]
-        tennisLeagues = [
-            League(key: 1,name: "Premier League",logo: "Football"),
-            League(key: 1,name: "La Liga",logo: "Football"),
-            League(key: 1,name: "Serie A",logo: "Football"),
-            League(key: 1,name: "Bundesliga",logo: "Football"),
-            League(key: 1,name: "Ligue 1",logo: "Football"),
-        ]
-        basketballLeagues = []
-        cricketLeagues = []
-        leaguesTableView.reloadData()
-    }
+//    private func loadDummyData() {
+//        footballLeagues = [
+//            League(key: 1,name: "NBA",logo: "Football"),
+//            League(key: 1,name: "NFL",logo: "Football"),
+//            League(key: 1,name: "MLB",logo: "Football"),
+//            League(key: 1,name: "NHL",logo: "Football"),
+//            League(key: 1,name: "UEFA Champions League",logo: "Football")
+//        ]
+//        tennisLeagues = [
+//            League(key: 1,name: "Premier League",logo: "Football"),
+//            League(key: 1,name: "La Liga",logo: "Football"),
+//            League(key: 1,name: "Serie A",logo: "Football"),
+//            League(key: 1,name: "Bundesliga",logo: "Football"),
+//            League(key: 1,name: "Ligue 1",logo: "Football"),
+//        ]
+//        basketballLeagues = []
+//        cricketLeagues = []
+//        leaguesTableView.reloadData()
+//    }
     
     func leaguesForSection(_ section: Int) -> [League] {
             switch section {
@@ -110,7 +110,7 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
         
         let league = leagues[indexPath.row]
         
-        cell.configure(with: league)
+        //cell.configure(with: league)
         
         return cell
         

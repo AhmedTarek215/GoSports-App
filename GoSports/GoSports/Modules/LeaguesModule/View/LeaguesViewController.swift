@@ -30,7 +30,7 @@ class LeaguesViewController: UIViewController {
         setupUI()
         setupTableView()
         setupSearchBar()
-        loadDummyData()
+        //loadDummyData()
         updateEmptyState()
     }
     
@@ -100,21 +100,21 @@ class LeaguesViewController: UIViewController {
         }
     }
     
-    private func loadDummyData() {
-        leagues = [
-            League(key: 1,name: "Premier League",logo: "Football"),
-            League(key: 1,name: "La Liga",logo: "Football"),
-            League(key: 1,name: "Serie A",logo: "Football"),
-            League(key: 1,name: "Bundesliga",logo: "Football"),
-            League(key: 1,name: "Ligue 1",logo: "Football"),
-            League(key: 1,name: "NBA",logo: "Football"),
-            League(key: 1,name: "NFL",logo: "Football"),
-            League(key: 1,name: "MLB",logo: "Football"),
-            League(key: 1,name: "NHL",logo: "Football"),
-            League(key: 1,name: "UEFA Champions League",logo: "Football")
-        ]
-        leaguesTableView.reloadData()
-    }
+//    private func loadDummyData() {
+//        leagues = [
+//            League(key: 1,name: "Premier League",logo: "Football"),
+//            League(key: 1,name: "La Liga",logo: "Football"),
+//            League(key: 1,name: "Serie A",logo: "Football"),
+//            League(key: 1,name: "Bundesliga",logo: "Football"),
+//            League(key: 1,name: "Ligue 1",logo: "Football"),
+//            League(key: 1,name: "NBA",logo: "Football"),
+//            League(key: 1,name: "NFL",logo: "Football"),
+//            League(key: 1,name: "MLB",logo: "Football"),
+//            League(key: 1,name: "NHL",logo: "Football"),
+//            League(key: 1,name: "UEFA Champions League",logo: "Football")
+//        ]
+//        leaguesTableView.reloadData()
+//    }
     
     
     
@@ -135,7 +135,7 @@ extension LeaguesViewController: UITableViewDelegate, UITableViewDataSource {
         
         let league = isSearching ? filteredLeagues[indexPath.row] : leagues[indexPath.row]
         
-        cell.configure(with: league)
+        //cell.configure(with: league)
         
         return cell
         
@@ -165,7 +165,7 @@ extension LeaguesViewController: UISearchBarDelegate {
             filteredLeagues.removeAll()
         } else {
             isSearching = true
-            filteredLeagues = leagues.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+            //filteredLeagues = leagues.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
         }
         updateEmptyState()
 //        leaguesTableView.reloadData()
