@@ -40,17 +40,17 @@ class LeagueTableViewCell: UITableViewCell {
         leagueImageView.backgroundColor = .systemGray5
     }
     
-    func configure(with league: League) {
-        self.leagueNameLabel.text = league.name
-        
-        // Set placeholder image - replace with actual image loading
-        if league.logo != nil {
-            // Use SDWebImage or URLSession here
-            self.leagueImageView.image = UIImage(named: league.logo)
-        } else {
-            self.leagueImageView.image = UIImage(named: "Football")
-        }
-    }
+//    func configure(with league: League) {
+//        self.leagueNameLabel.text = league.name
+//        
+//        // Set placeholder image - replace with actual image loading
+//        if league.logo != nil {
+//            // Use SDWebImage or URLSession here
+//            self.leagueImageView.image = UIImage(named: league.logo)
+//        } else {
+//            self.leagueImageView.image = UIImage(named: "Football")
+//        }
+//    }
     
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
