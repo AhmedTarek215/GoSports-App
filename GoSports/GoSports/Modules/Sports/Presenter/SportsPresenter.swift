@@ -63,12 +63,15 @@ class SportsPresenter {
             }
             
             if let leagues = response {
+                
                     for league in leagues {
                         // here you are gonna have an object of league and parse on by one and append it to an array
                         // then after the loop finishes you're gonna assign this array to the leagues array of the league response
                         //then you are gonna send it to your view to show it on the table and stop the network indicator
                         // note: you are gonna find 2 methods for the network indicator in the design patterns demos
                     }
+                
+                
                 }
         }
     }

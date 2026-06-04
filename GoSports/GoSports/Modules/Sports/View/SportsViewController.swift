@@ -98,15 +98,15 @@ extension SportsViewController : SportsViewProtocol {
     func navigateToLeaguesViewController(sportType: SportType) {
         let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
         
-        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
+        let leaguesVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController")
         
         // don't forget here to assign the sportsType to the variable in the your view to send it to the presenter 
         
-        self.navigationController?.pushViewController(leagueDetailsVC, animated: true)
+        self.navigationController?.pushViewController(leaguesVC, animated: true)
     }
     
     func showNoInternetAlert() {
-        let alert = UIAlertController(title: "No Internet", message: "Please check your internet connection", preferredStyle: .alert)
+        let alert = UIAlertController(title: "No Internet !", message: "Please check your internet connection", preferredStyle: .alert)
         
         let okBtn = UIAlertAction(title: "OK", style: .default, handler: nil)
         
