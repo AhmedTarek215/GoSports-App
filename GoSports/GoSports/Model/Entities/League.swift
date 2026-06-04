@@ -7,8 +7,12 @@
 
 import Foundation
 
+struct LeagueResponse {
+    let leagues : [League]
+}
+
 struct League {
-    let key: Int
-    let name: String
-    let logo: String!
+    let leagueId: Int?
+    let leagueName: String?
+    let leagueLogo: String?
 }
