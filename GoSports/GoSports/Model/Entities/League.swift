@@ -14,7 +14,7 @@ struct LeagueResponse {
 }
 
 struct League {
-    let leagueId: Int?
+    let leagueId: Int
     let leagueName: String?
     let leagueLogo: String?
     

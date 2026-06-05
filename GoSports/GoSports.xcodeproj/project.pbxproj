@@ -53,6 +53,11 @@
 		9F8133C72FD2AC1E001CF4EA /* LeaguesPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8133C62FD2AC1E001CF4EA /* LeaguesPresenter.swift */; };
 		9F8133CD2FD2C0CA001CF4EA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9F8133CC2FD2C0CA001CF4EA /* Alamofire */; };
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
+		9FC0827E2FD3BF6100D9CE5B /* CoreDataTestHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */; };
+		9FC082802FD3BF7500D9CE5B /* LocalServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */; };
+		9FE3FCA12FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FC9F2FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift */; };
+		9FE3FCA22FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FCA02FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift */; };
+		9FE3FCA52FD3A550002E35CC /* LocalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FCA42FD3A542002E35CC /* LocalService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -133,6 +138,11 @@
 		9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = TeamDetailsView.storyboard; sourceTree = "<group>"; };
 		9F8133C62FD2AC1E001CF4EA /* LeaguesPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaguesPresenter.swift; sourceTree = "<group>"; };
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
+		9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataTestHelper.swift; sourceTree = "<group>"; };
+		9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServiceTests.swift; sourceTree = "<group>"; };
+		9FE3FC9F2FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LeagueEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
+		9FE3FCA02FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LeagueEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		9FE3FCA42FD3A542002E35CC /* LocalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -203,6 +213,8 @@
 		094902B82FCB8875003FCBD6 /* GoSportsTests */ = {
 			isa = PBXGroup;
 			children = (
+				9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */,
+				9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */,
 				094902B92FCB8875003FCBD6 /* GoSportsTests.swift */,
 			);
 			path = GoSportsTests;
@@ -229,6 +241,7 @@
 		094902D32FCB89BE003FCBD6 /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				9FE3FCA32FD3A474002E35CC /* LeagueEntity */,
 				9F5BA0692FD0060200A991EB /* Player.swift */,
 				9F5BA0672FD005D900A991EB /* Team.swift */,
 				094902D42FCB89D0003FCBD6 /* League.swift */,
@@ -241,6 +254,7 @@
 		094902D62FCB89EA003FCBD6 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				9FE3FCA42FD3A542002E35CC /* LocalService.swift */,
 				094902D72FCB8A00003FCBD6 /* NetworkService.swift */,
 			);
 			path = Services;
@@ -398,6 +412,15 @@
 				9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		9FE3FCA32FD3A474002E35CC /* LeagueEntity */ = {
+			isa = PBXGroup;
+			children = (
+				9FE3FC9F2FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift */,
+				9FE3FCA02FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift */,
+			);
+			path = LeagueEntity;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -558,8 +581,11 @@
 				094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */,
 				9F5BA0662FD003C100A991EB /* SwipeNavigationController.swift in Sources */,
 				094902AA2FCB8871003FCBD6 /* GoSports.xcdatamodeld in Sources */,
+				9FE3FCA52FD3A550002E35CC /* LocalService.swift in Sources */,
 				094902D52FCB89D0003FCBD6 /* League.swift in Sources */,
 				09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */,
+				9FE3FCA12FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift in Sources */,
+				9FE3FCA22FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift in Sources */,
 				098E933C2FCCB3DA00FC7E5F /* SportsViewController.swift in Sources */,
 				09779A662FCE241100289244 /* TeamCell.swift in Sources */,
 				097CCD132FCF5D1B00D81102 /* SectionHeaderView.swift in Sources */,
@@ -586,6 +612,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9FC0827E2FD3BF6100D9CE5B /* CoreDataTestHelper.swift in Sources */,
+				9FC082802FD3BF7500D9CE5B /* LocalServiceTests.swift in Sources */,
 				094902BA2FCB8875003FCBD6 /* GoSportsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -816,7 +844,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ITI.GoSportsTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -834,7 +862,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ITI.GoSportsTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";

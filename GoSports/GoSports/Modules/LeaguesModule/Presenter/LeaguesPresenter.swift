@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Reachability
 
 class LeaguesPresenter {
     private weak var view: LeaguesViewProtocol!
@@ -47,11 +48,26 @@ class LeaguesPresenter {
         }
     }
     
+    func isConnectedToInternet() -> Bool {
+        do {
+            let reachability = try Reachability()
+
+            return reachability.connection != .unavailable
+        } catch {
+            return false
+        }
+    }
+    
     func didSelectLeague(at index: Int) {
         let selectedLeague = leagues[index]
         print("Selected League \(selectedLeague.leagueName ?? "No Name")")
         
-        view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football, selectedLeague: selectedLeague)
+
+        if isConnectedToInternet() {
+            view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football, selectedLeague: selectedLeague)
+        } else {
+            view.showNoInternetAlert()
+        }
     }
     
     func searchLeagues(searchText: String) {
