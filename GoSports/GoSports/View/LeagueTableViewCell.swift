@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Kingfisher
 
 class LeagueTableViewCell: UITableViewCell {
     
@@ -34,23 +35,23 @@ class LeagueTableViewCell: UITableViewCell {
         cardView.layer.masksToBounds = false
         
         // Image styling
-        leagueImageView.layer.cornerRadius = 30
+        leagueImageView.layer.cornerRadius = 12
         leagueImageView.clipsToBounds = true
         leagueImageView.contentMode = .scaleAspectFill
         leagueImageView.backgroundColor = .systemGray5
     }
     
-//    func configure(with league: League) {
-//        self.leagueNameLabel.text = league.name
-//        
-//        // Set placeholder image - replace with actual image loading
-//        if league.logo != nil {
-//            // Use SDWebImage or URLSession here
-//            self.leagueImageView.image = UIImage(named: league.logo)
-//        } else {
-//            self.leagueImageView.image = UIImage(named: "Football")
-//        }
-//    }
+    func configure(with league: League) {
+        self.leagueNameLabel.text = league.leagueName
+        
+        // Set placeholder image - replace with actual image loading
+        if league.leagueLogo != nil {
+            // Use SDWebImage or URLSession here
+            self.leagueImageView.kf.setImage(with: URL(string: league.leagueLogo!),placeholder: UIImage(named: "Football"))
+        } else {
+            self.leagueImageView.image = UIImage(named: "Football")
+        }
+    }
     
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
