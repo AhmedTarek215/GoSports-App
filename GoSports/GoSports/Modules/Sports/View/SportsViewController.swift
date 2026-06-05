@@ -98,10 +98,13 @@ extension SportsViewController : SportsViewProtocol {
     func navigateToLeaguesViewController(sportType: SportType) {
         let storybaord = UIStoryboard(name: "LeaguesView", bundle: nil)
         
+        let networkService = NetworkService()
+        let presenter = LeaguesPresenter(networkService: networkService,
+                                                 sportType: sportType)
+        
         let leaguesVC = storybaord.instantiateViewController(withIdentifier: "LeaguesViewController") as! LeaguesViewController
         
-        // don't forget here to assign the sportsType to the variable in the your view to send it to the presenter
-        leaguesVC.sportType = sportType
+        leaguesVC.configure(with: presenter)
         
         self.navigationController?.pushViewController(leaguesVC, animated: true)
     }
