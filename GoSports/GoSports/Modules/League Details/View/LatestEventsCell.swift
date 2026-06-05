@@ -40,7 +40,18 @@ class LatestEventsCell: UICollectionViewCell {
         
     }
     
-    func configureCell() {
+    func configureCell(event: Event) {
+        let homeTeamUrl = URL(string: event.homeTeamLogo!)
+        let awayTeamUrl = URL(string: event.awayTeamLogo!)
         
+        resultLabel.text = event.finalResult
+        
+        homeTeamLabel.text = event.homeTeam
+        awayTeamLabel.text = event.awayTeam
+        
+        homeTeamLogo.kf.setImage(with: homeTeamUrl)
+        awayTeamLogo.kf.setImage(with: awayTeamUrl)
+        
+        dateAndTimeLabel.text = event.eventDate! + " | " + event.eventTime!
     }
 }

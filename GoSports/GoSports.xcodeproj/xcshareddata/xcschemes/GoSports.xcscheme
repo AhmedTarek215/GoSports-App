@@ -30,8 +30,7 @@
       shouldAutocreateTestPlan = "YES">
       <Testables>
          <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
+            skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "094902B42FCB8875003FCBD6"
@@ -39,10 +38,14 @@
                BlueprintName = "GoSportsTests"
                ReferencedContainer = "container:GoSports.xcodeproj">
             </BuildableReference>
+            <SelectedTests>
+               <Test
+                  Identifier = "GoSportsTests/testFetchLeagues()">
+               </Test>
+            </SelectedTests>
          </TestableReference>
          <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
+            skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "094902BE2FCB8875003FCBD6"
@@ -50,6 +53,17 @@
                BlueprintName = "GoSportsUITests"
                ReferencedContainer = "container:GoSports.xcodeproj">
             </BuildableReference>
+            <SelectedTests>
+               <Test
+                  Identifier = "GoSportsUITests/testExample()">
+               </Test>
+               <Test
+                  Identifier = "GoSportsUITests/testLaunchPerformance()">
+               </Test>
+               <Test
+                  Identifier = "GoSportsUITestsLaunchTests/testLaunch()">
+               </Test>
+            </SelectedTests>
          </TestableReference>
       </Testables>
    </TestAction>

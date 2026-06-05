@@ -62,8 +62,9 @@ class LeaguesPresenter {
         let selectedLeague = leagues[index]
         print("Selected League \(selectedLeague.leagueName ?? "No Name")")
         
+
         if isConnectedToInternet() {
-            view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football)
+            view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football, selectedLeague: selectedLeague)
         } else {
             view.showNoInternetAlert()
         }

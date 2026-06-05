@@ -13,6 +13,10 @@ let tennisPlaceholder = "https://media.istockphoto.com/id/1142192548/vector/man-
 let cricketPlaceholder = "https://media.istockphoto.com/id/2026855771/vector/cricket-ball-icon-isolated-on-white-background.jpg?s=1024x1024&w=is&k=20&c=WX1lzF6pmlyjoHpJ_J_Q9IPoXEl6681OMfoyIOhz9LA="
 
 
+struct EventResponse {
+    let events : [Event]?
+}
+
 struct Event {
     let eventName : String?
     let eventDate : String?
