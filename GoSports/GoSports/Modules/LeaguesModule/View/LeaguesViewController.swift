@@ -16,7 +16,7 @@
 import UIKit
 
 protocol LeaguesViewProtocol: AnyObject {
-    func navigateToLeagueDetailsViewController(sportType: SportType)
+    func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: League)
     func displayLeagues(leagues: [League])
     func stopAnimating()
     func startAnimating()
@@ -163,7 +163,7 @@ extension LeaguesViewController: LeaguesViewProtocol {
     
     
     
-    func navigateToLeagueDetailsViewController(sportType: SportType) {
+    func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: League) {
         let storybaord = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
         
         let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController")

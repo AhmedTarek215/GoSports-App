@@ -7,18 +7,24 @@
 
 import UIKit
 
-class LeagueDetailsViewController: UIViewController {
+protocol LeagueDetailsViewProtocol: AnyObject {
+    
+}
+
+class LeagueDetailsViewController: UIViewController, LeagueDetailsViewProtocol {
 
     @IBOutlet weak var leagueLabel: UILabel!
     @IBOutlet weak var leagueLogo: UIImageView!
     @IBOutlet weak var backGroundView: UIView!
     @IBOutlet weak var detailsCollectionView: UICollectionView!
     
+    var presenter : LeagueDetailsPresenter?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         // Do any additional setup after loading the view.
-        
+        presenter = LeagueDetailsPresenter(view: self, networkService: NetworkService())
         self.setupCompositionalLayoutView()
     }
     
