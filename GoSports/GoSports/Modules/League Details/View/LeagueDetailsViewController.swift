@@ -28,7 +28,6 @@ class LeagueDetailsViewController: UIViewController {
         super.viewDidLoad()
         
         // Do any additional setup after loading the view.
-        presenter = LeagueDetailsPresenter(view: self, networkService: NetworkService())
         
         self.setTopViewDetails()
         
@@ -37,12 +36,16 @@ class LeagueDetailsViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-
-        // Remove back button and re-enable swipe gesture
-        title = ""
+        
+        //title = ""
+    
         navigationItem.hidesBackButton = true
     }
 
+    func configure(with presenter: LeagueDetailsPresenter) {
+        self.presenter = presenter
+        presenter.view = self
+    }
     
     @IBAction func favoriteBtnPressed(_ sender: Any) {
         print("Favorite Pressed")

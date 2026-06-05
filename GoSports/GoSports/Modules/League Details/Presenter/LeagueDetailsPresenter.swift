@@ -12,15 +12,17 @@ import Reachability
 class LeagueDetailsPresenter {
     weak var view : LeagueDetailsViewProtocol!
     let networkService : NetworkServiceProtocol!
+    let localSrvice : LocalServiceProtocol!
     
     var sportType : SportType?
     var league : League?
     var upcomingEvents : EventResponse?
     var latestEvents : EventResponse?
     
-    init(view: LeagueDetailsViewProtocol!, networkService: NetworkServiceProtocol!) {
-        self.view = view
+    init(sportType: SportType, networkService: NetworkServiceProtocol, localService: LocalServiceProtocol) {
+        self.sportType = sportType
         self.networkService = networkService
+        self.localSrvice = localService
     }
     
     func setNumberOfItemsInSection(section: Int) -> Int {

@@ -10,12 +10,9 @@ import Reachability
 
 class SportsPresenter {
     weak var view: SportsViewProtocol!
-    let networkService : NetworkServiceProtocol!
     
-    init(view : SportsViewProtocol, networkService : NetworkServiceProtocol) {
+    init(view : SportsViewProtocol) {
         self.view = view
-        
-        self.networkService = networkService
     }
     
     func didSelectSport(atIndex index: Int) {
