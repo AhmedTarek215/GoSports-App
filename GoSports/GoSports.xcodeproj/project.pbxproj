@@ -29,9 +29,6 @@
 		097CCD132FCF5D1B00D81102 /* SectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CCD112FCF5D1B00D81102 /* SectionHeaderView.swift */; };
 		097CCD142FCF5D1B00D81102 /* SectionHeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 097CCD122FCF5D1B00D81102 /* SectionHeaderView.xib */; };
 		097EC3CA2FD1BDBA004C3581 /* SportType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097EC3C92FD1BDBA004C3581 /* SportType.swift */; };
-		097EC3CE2FD1C0CC004C3581 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3CD2FD1C0CC004C3581 /* Alamofire */; };
-		097EC3D02FD1C0D0004C3581 /* AlamofireDynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3CF2FD1C0D0004C3581 /* AlamofireDynamic */; };
-		097EC3D12FD1C0D0004C3581 /* AlamofireDynamic in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3CF2FD1C0D0004C3581 /* AlamofireDynamic */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		097EC3D52FD1C0F5004C3581 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3D42FD1C0F5004C3581 /* Kingfisher */; };
 		097EC3D82FD1C109004C3581 /* Reachability in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3D72FD1C109004C3581 /* Reachability */; };
 		098E933C2FCCB3DA00FC7E5F /* SportsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933B2FCCB3DA00FC7E5F /* SportsViewController.swift */; };
@@ -51,6 +48,8 @@
 		9F5BA0742FD0129C00A991EB /* PlayerRowCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9F5BA0722FD0129C00A991EB /* PlayerRowCell.xib */; };
 		9F5BA0762FD0217A00A991EB /* TeamDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5BA0752FD0217A00A991EB /* TeamDetailsViewController.swift */; };
 		9F5BA0782FD0219700A991EB /* TeamDetailsView.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */; };
+		9F8133C72FD2AC1E001CF4EA /* LeaguesPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8133C62FD2AC1E001CF4EA /* LeaguesPresenter.swift */; };
+		9F8133CD2FD2C0CA001CF4EA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9F8133CC2FD2C0CA001CF4EA /* Alamofire */; };
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -78,7 +77,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				097EC3D12FD1C0D0004C3581 /* AlamofireDynamic in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -129,6 +127,7 @@
 		9F5BA0722FD0129C00A991EB /* PlayerRowCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PlayerRowCell.xib; sourceTree = "<group>"; };
 		9F5BA0752FD0217A00A991EB /* TeamDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamDetailsViewController.swift; sourceTree = "<group>"; };
 		9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = TeamDetailsView.storyboard; sourceTree = "<group>"; };
+		9F8133C62FD2AC1E001CF4EA /* LeaguesPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaguesPresenter.swift; sourceTree = "<group>"; };
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -137,10 +136,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9F8133CD2FD2C0CA001CF4EA /* Alamofire in Frameworks */,
 				097EC3D52FD1C0F5004C3581 /* Kingfisher in Frameworks */,
 				097EC3D82FD1C109004C3581 /* Reachability in Frameworks */,
-				097EC3CE2FD1C0CC004C3581 /* Alamofire in Frameworks */,
-				097EC3D02FD1C0D0004C3581 /* AlamofireDynamic in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -336,6 +334,7 @@
 		9F248EE92FCE9A6A00AC2148 /* LeaguesModule */ = {
 			isa = PBXGroup;
 			children = (
+				9F8133C42FD2ABFA001CF4EA /* Presenter */,
 				9F248EEA2FCE9A9D00AC2148 /* View */,
 			);
 			path = LeaguesModule;
@@ -369,6 +368,14 @@
 				9F5BA0772FD0219700A991EB /* TeamDetailsView.storyboard */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		9F8133C42FD2ABFA001CF4EA /* Presenter */ = {
+			isa = PBXGroup;
+			children = (
+				9F8133C62FD2AC1E001CF4EA /* LeaguesPresenter.swift */,
+			);
+			path = Presenter;
 			sourceTree = "<group>";
 		};
 		9FAF83102FCEC7D800FABEC7 /* Favorites */ = {
@@ -405,10 +412,9 @@
 			);
 			name = GoSports;
 			packageProductDependencies = (
-				097EC3CD2FD1C0CC004C3581 /* Alamofire */,
-				097EC3CF2FD1C0D0004C3581 /* AlamofireDynamic */,
 				097EC3D42FD1C0F5004C3581 /* Kingfisher */,
 				097EC3D72FD1C109004C3581 /* Reachability */,
+				9F8133CC2FD2C0CA001CF4EA /* Alamofire */,
 			);
 			productName = GoSports;
 			productReference = 0949029C2FCB8871003FCBD6 /* GoSports.app */;
@@ -483,9 +489,9 @@
 			);
 			mainGroup = 094902932FCB8871003FCBD6;
 			packageReferences = (
-				097EC3CB2FD1C0B7004C3581 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				097EC3D32FD1C0F5004C3581 /* XCRemoteSwiftPackageReference "kingfisher" */,
 				097EC3D62FD1C109004C3581 /* XCRemoteSwiftPackageReference "Reachability" */,
+				9F8133CB2FD2C0CA001CF4EA /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = 0949029D2FCB8871003FCBD6 /* Products */;
 			projectDirPath = "";
@@ -564,6 +570,7 @@
 				9F5BA06A2FD0060200A991EB /* Player.swift in Sources */,
 				097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */,
 				094902A22FCB8871003FCBD6 /* SceneDelegate.swift in Sources */,
+				9F8133C72FD2AC1E001CF4EA /* LeaguesPresenter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -904,14 +911,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		097EC3CB2FD1C0B7004C3581 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.6.0;
-			};
-		};
 		097EC3D32FD1C0F5004C3581 /* XCRemoteSwiftPackageReference "kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/kingfisher";
@@ -928,19 +927,17 @@
 				kind = branch;
 			};
 		};
+		9F8133CB2FD2C0CA001CF4EA /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		097EC3CD2FD1C0CC004C3581 /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 097EC3CB2FD1C0B7004C3581 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
-		};
-		097EC3CF2FD1C0D0004C3581 /* AlamofireDynamic */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 097EC3CB2FD1C0B7004C3581 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = AlamofireDynamic;
-		};
 		097EC3D42FD1C0F5004C3581 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 097EC3D32FD1C0F5004C3581 /* XCRemoteSwiftPackageReference "kingfisher" */;
@@ -950,6 +947,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 097EC3D62FD1C109004C3581 /* XCRemoteSwiftPackageReference "Reachability" */;
 			productName = Reachability;
+		};
+		9F8133CC2FD2C0CA001CF4EA /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F8133CB2FD2C0CA001CF4EA /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 
