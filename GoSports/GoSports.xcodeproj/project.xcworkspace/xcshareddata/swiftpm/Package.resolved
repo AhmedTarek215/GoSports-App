@@ -1,5 +1,4 @@
 {
-  "originHash" : "c27757d20599e27fb20e6ac77f377059c3cf226e3f8878c510e40613101db37a",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -29,5 +28,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }
