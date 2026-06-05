@@ -18,7 +18,7 @@ struct League {
     let leagueName: String?
     let leagueLogo: String?
     
-    func parseJson(sportType : SportType, json : [String:Any]) -> League {
+    static func parseJson(sportType : SportType, json : [String:Any]) -> League {
         let league : League!
         
         switch sportType {
