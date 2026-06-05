@@ -18,6 +18,7 @@
 		094902C62FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902C52FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift */; };
 		094902D52FCB89D0003FCBD6 /* League.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D42FCB89D0003FCBD6 /* League.swift */; };
 		094902D82FCB8A00003FCBD6 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D72FCB8A00003FCBD6 /* NetworkService.swift */; };
+		0967F4DD2FD32F1F007CC049 /* LeagueDetailsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */; };
 		09760B512FD222DF00F8A0B7 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09760B502FD222DF00F8A0B7 /* Event.swift */; };
 		09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09779A5B2FCE236B00289244 /* UpcomingEventsCell.swift */; };
 		09779A5E2FCE236B00289244 /* UpcomingEventsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 09779A5C2FCE236B00289244 /* UpcomingEventsCell.xib */; };
@@ -100,6 +101,7 @@
 		094902C52FCB8875003FCBD6 /* GoSportsUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoSportsUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		094902D42FCB89D0003FCBD6 /* League.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = League.swift; sourceTree = "<group>"; };
 		094902D72FCB8A00003FCBD6 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
+		0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueDetailsPresenter.swift; sourceTree = "<group>"; };
 		09760B502FD222DF00F8A0B7 /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
 		09779A5B2FCE236B00289244 /* UpcomingEventsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingEventsCell.swift; sourceTree = "<group>"; };
 		09779A5C2FCE236B00289244 /* UpcomingEventsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpcomingEventsCell.xib; sourceTree = "<group>"; };
@@ -297,6 +299,7 @@
 		09779A5A2FCE231300289244 /* Presenter */ = {
 			isa = PBXGroup;
 			children = (
+				0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */,
 			);
 			path = Presenter;
 			sourceTree = "<group>";
@@ -564,6 +567,7 @@
 				9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */,
 				094902D82FCB8A00003FCBD6 /* NetworkService.swift in Sources */,
 				9F248EEE2FCE9B8600AC2148 /* LeaguesViewController.swift in Sources */,
+				0967F4DD2FD32F1F007CC049 /* LeagueDetailsPresenter.swift in Sources */,
 				097952DB2FCE5D0B00F58A3D /* LatestEventsCell.swift in Sources */,
 				9F5BA06F2FD00A7E00A991EB /* TeamHeaderCell.swift in Sources */,
 				09760B512FD222DF00F8A0B7 /* Event.swift in Sources */,

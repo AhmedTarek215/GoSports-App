@@ -51,7 +51,7 @@ class LeaguesPresenter {
         let selectedLeague = leagues[index]
         print("Selected League \(selectedLeague.leagueName ?? "No Name")")
         
-        view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football)
+        view.navigateToLeagueDetailsViewController(sportType: self.sportType ?? .football, selectedLeague: selectedLeague)
     }
     
     func searchLeagues(searchText: String) {

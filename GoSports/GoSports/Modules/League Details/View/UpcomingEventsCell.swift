@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Kingfisher
 
 class UpcomingEventsCell: UICollectionViewCell {
 
@@ -48,7 +49,19 @@ class UpcomingEventsCell: UICollectionViewCell {
     }
     
     
-    func configureCell() {
-        // This method will take the model object and through it's properties it will configure the cell
+    func configureCell(event: Event) {
+        let homeTeamUrl = URL(string: event.homeTeamLogo!)
+        let awayTeamUrl = URL(string: event.awayTeamLogo!)
+        
+        eventNameLabel.text = event.eventName
+        
+        homeTeamLogo.kf.setImage(with: homeTeamUrl)
+        awayTeamLogo.kf.setImage(with: awayTeamUrl)
+        
+        homeTeamLabel.text = event.homeTeam
+        awayTeamLabel.text = event.awayTeam
+        
+        dateLabel.text = event.eventDate
+        timeLabel.text = event.eventTime
     }
 }
