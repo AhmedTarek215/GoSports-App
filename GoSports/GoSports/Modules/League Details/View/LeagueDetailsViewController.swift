@@ -6,17 +6,21 @@
 //
 
 import UIKit
+import Kingfisher
 
 protocol LeagueDetailsViewProtocol: AnyObject {
-    
+    func startAnimating()
+    func stopAnimating()
 }
 
-class LeagueDetailsViewController: UIViewController, LeagueDetailsViewProtocol {
+class LeagueDetailsViewController: UIViewController {
 
     @IBOutlet weak var leagueLabel: UILabel!
     @IBOutlet weak var leagueLogo: UIImageView!
     @IBOutlet weak var backGroundView: UIView!
     @IBOutlet weak var detailsCollectionView: UICollectionView!
+    
+    let indictor = UIActivityIndicatorView(style: .large)
     
     var presenter : LeagueDetailsPresenter?
     
@@ -25,6 +29,9 @@ class LeagueDetailsViewController: UIViewController, LeagueDetailsViewProtocol {
         
         // Do any additional setup after loading the view.
         presenter = LeagueDetailsPresenter(view: self, networkService: NetworkService())
+        
+        self.setTopViewDetails()
+        
         self.setupCompositionalLayoutView()
     }
     
@@ -50,7 +57,7 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        10
+        presenter?.setNumberOfItemsInSection(section: section) ?? 0
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -79,16 +86,9 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
                 for: indexPath
             ) as! SectionHeaderView
             
-            switch indexPath.section {
-            case 0:
-                header.configureHeader(title: "Upcoming Events")
-            case 1:
-                header.configureHeader(title: "Teams") //here will have two cases if the sport is tennis
-            case 2:
-                header.configureHeader(title: "Latest Events")
-            default:
-                header.configureHeader(title: "")
-            }
+            let title = presenter?.setSectionHeaderTitle(section: indexPath.section)
+            
+            header.configureHeader(title: title!)
             
             return header
         }
@@ -207,5 +207,33 @@ extension LeagueDetailsViewController {
 
         
         return section
+    }
+}
+
+extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
+    func startAnimating()
+    {
+        indictor.center = view .center
+        self .view.addSubview(indictor)
+        
+        self.detailsCollectionView.isHidden = true
+        
+        indictor.startAnimating()
+    }
+    
+    func stopAnimating()
+    {
+        indictor.stopAnimating()
+        indictor.removeFromSuperview()
+        
+        self.detailsCollectionView.isHidden = false
+    }
+    
+    func setTopViewDetails(){
+        let url = URL(string: (presenter?.league?.leagueLogo)!)
+        
+        self.leagueLabel.text = presenter?.league?.leagueName
+        
+        self.leagueLogo.kf.setImage(with: url)
     }
 }

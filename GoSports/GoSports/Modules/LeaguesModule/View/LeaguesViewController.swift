@@ -144,14 +144,11 @@ extension LeaguesViewController: LeaguesViewProtocol {
     
     func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: League) {
         let storyboard = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
+      
+        let leagueDetailsVC = storybaord.instantiateViewController(withIdentifier: "LeagueDetailsViewController") as! LeagueDetailsViewController
         
-        guard let leagueDetailsVC = storyboard.instantiateViewController(withIdentifier: "LeagueDetailsViewController") as? LeagueDetailsViewController else {
-            return
-        }
-        
-        // Configure the details view controller
-        // leagueDetailsVC.sportType = sportType
-        // leagueDetailsVC.league = selectedLeague
+        leagueDetailsVC.presenter?.sportType = sportType
+        leagueDetailsVC.presenter?.league = selectedLeague
         
         navigationController?.pushViewController(leagueDetailsVC, animated: true)
     }

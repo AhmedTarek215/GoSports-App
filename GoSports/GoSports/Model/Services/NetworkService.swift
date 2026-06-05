@@ -11,6 +11,7 @@ import Alamofire
 protocol NetworkServiceProtocol {
     func fetchLeagues(sportType: SportType, completion: @escaping ([[String: Any]]?, Error?) -> Void)
     func fetchUpcomingEvents(sportType: SportType, leagueId: String, completion: @escaping ([[String: Any]]?, Error?) -> Void)
+    func fetchLatestEvents(sportType: SportType, leagueId: String, completion: @escaping ([[String: Any]]?, Error?) -> Void)
 }
 
 class NetworkService : NetworkServiceProtocol {
