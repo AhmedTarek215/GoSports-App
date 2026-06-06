@@ -13,7 +13,7 @@ struct TennisPlayerResponse : Decodable {
 }
 
 struct TennisPlayer : Decodable{
-    let player_key : String?
+    let player_key : Int?
     let player_name : String?
     let player_logo : String?
 }
