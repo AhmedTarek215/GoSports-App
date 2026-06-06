@@ -14,7 +14,7 @@ protocol NetworkServiceProtocol {
     func fetchLatestEvents(sportType: SportType, leagueId: String, completion: @escaping ([[String: Any]]?, Error?) -> Void)
     func fetchTeams(sportType: SportType, leagueId: String, completion: @escaping (TeamResponse?, Error?) -> Void)
     func fetchTennisPlayers(leagueId: String, completion: @escaping (TennisPlayerResponse?, Error?) -> Void)
-    func fetchFootballPlayers(teamId: String, leagueId: String, completion: @escaping (FootballPlayersResponse?, Error?) -> Void)
+    func fetchFootballPlayers(teamId: String, completion: @escaping (FootballPlayersResponse?, Error?) -> Void)
 }
 
 class NetworkService : NetworkServiceProtocol {
@@ -196,13 +196,12 @@ class NetworkService : NetworkServiceProtocol {
             }
     }
     
-    func fetchFootballPlayers(teamId: String, leagueId: String, completion: @escaping (FootballPlayersResponse?, Error?) -> Void) {
+    func fetchFootballPlayers(teamId: String, completion: @escaping (FootballPlayersResponse?, Error?) -> Void) {
         let urlString = "https://apiv2.allsportsapi.com/football/"
     
         let parameters: [String: String] = [
             "met": "Teams",
             "teamId": teamId,
-            "leagueId": leagueId,
             "APIkey": "35e025e2df21ae6b5752c684a8d91662734303bb3781322ee0d1b78ff420c22d"
         ]
         

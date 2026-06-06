@@ -46,10 +46,10 @@ class PlayerRowCell: UITableViewCell {
         numberLabel.textAlignment = .center
     }
     
-    func configure(with player: Player) {
-        numberLabel.text = player.number
-        playerNameLabel.text = player.name
-        positionLabel.text = player.position
+    func configure(with player: FootballPlayer) {
+        numberLabel.text = player.player_number
+        playerNameLabel.text = player.player_name
+        positionLabel.text = player.player_type
         
         // Set player photo placeholder
         playerPhotoImageView.image = UIImage(systemName: "person.circle.fill")

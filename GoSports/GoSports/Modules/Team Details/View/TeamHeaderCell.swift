@@ -14,7 +14,6 @@ class TeamHeaderCell: UITableViewCell {
     @IBOutlet weak var teamNameLabel: UILabel!
     @IBOutlet weak var coachLabel: UILabel!
     @IBOutlet weak var leagueLabel: UILabel!
-    @IBOutlet weak var countryLabel: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -36,11 +35,10 @@ class TeamHeaderCell: UITableViewCell {
         
     }
     
-    func configure(with team: Team) {
-        teamNameLabel.text = team.name
-        coachLabel.text = "Coach: \(team.coach)"
-        leagueLabel.text = team.league.uppercased()
-        countryLabel.text = team.country.uppercased()
+    func configure(with team: Team, coach: Coach, leagueName: String) {
+        teamNameLabel.text = team.team_name
+        coachLabel.text = "Coach: \(coach.coach_name ?? "No Name")"
+        leagueLabel.text = leagueName.uppercased()
         teamLogoImageView.image = UIImage(systemName: "sportscourt.fill")
         teamLogoImageView.tintColor = .systemBlue
     }

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Reachability
 
 class FavoritesPresenter {
     
@@ -17,8 +18,6 @@ class FavoritesPresenter {
     private var basketballLeagues: [LeagueEntity] = []
     private var cricketLeagues: [LeagueEntity] = []
     private var tennisLeagues: [LeagueEntity] = []
-    
-    
     
     // MARK: - Initialization
     init(localService: LocalServiceProtocol) {
@@ -33,22 +32,12 @@ class FavoritesPresenter {
     
     func fetchLeaguesForEachSection() {
         
-//        let added = localService.addLeague(league: League(leagueId: 3, leagueName: "My basketball League", leagueLogo: "basketball"), sportType: .basketball)
-//        let added2 = localService.addLeague(league: League(leagueId: 4, leagueName: "My cricket League", leagueLogo: "cricket"), sportType: .cricket)
-//        let added3 = localService.addLeague(league: League(leagueId: 5, leagueName: "My football League 2", leagueLogo: "football"), sportType: .football)
-//        let added4 = localService.addLeague(league: League(leagueId: 6, leagueName: "My tennis League", leagueLogo: "tennis"), sportType: .tennis)
-//        let deleted = localService.deleteLeague(leagueID: 5)
-//        if deleted { print("Item 6 deleted")}
-//        else { print("error")}
-        
         footballLeagues = localService.fetchLeagues(sportType: .football)
         basketballLeagues = localService.fetchLeagues(sportType: .basketball)
         cricketLeagues = localService.fetchLeagues(sportType: .cricket)
         tennisLeagues = localService.fetchLeagues(sportType: .tennis)
         
-        
         view?.reloadLeaguesTableView()
-        
     }
     
     func numberOfLeaguesInSection(section: Int) -> Int {
@@ -106,9 +95,28 @@ class FavoritesPresenter {
         }
     }
     
+    func didSelectLeague(section: Int, row: Int) {
+        let selectedLeague = league(section: section, row: row)
+        print("Selected League: \(selectedLeague.name ?? "No Name")")
+        
+        if isConnectedToInternet() {
+            view?.navigateToLeagueDetailsViewController(sportType: selectedLeague.sportType, selectedLeague: selectedLeague)
+        } else {
+            view?.showNoInternetAlert()
+        }
+    }
+    
     
     
     // MARK: - Private Methods
     
+    private func isConnectedToInternet() -> Bool {
+        do {
+            let reachability = try Reachability()
+            return reachability.connection != .unavailable
+        } catch {
+            return false
+        }
+    }
 
 }
