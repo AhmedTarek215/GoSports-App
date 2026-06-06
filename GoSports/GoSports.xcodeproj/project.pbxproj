@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0905A2A02FD4B72800D191E9 /* ModelsParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0905A29F2FD4B72800D191E9 /* ModelsParsingTests.swift */; };
+		0905A2A22FD4BA9800D191E9 /* SportsPresenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0905A2A12FD4BA9800D191E9 /* SportsPresenterTests.swift */; };
 		094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0949029F2FCB8871003FCBD6 /* AppDelegate.swift */; };
 		094902A22FCB8871003FCBD6 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902A12FCB8871003FCBD6 /* SceneDelegate.swift */; };
 		094902A72FCB8871003FCBD6 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 094902A52FCB8871003FCBD6 /* Main.storyboard */; };
@@ -99,6 +101,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0905A29F2FD4B72800D191E9 /* ModelsParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsParsingTests.swift; sourceTree = "<group>"; };
+		0905A2A12FD4BA9800D191E9 /* SportsPresenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsPresenterTests.swift; sourceTree = "<group>"; };
 		0949029C2FCB8871003FCBD6 /* GoSports.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoSports.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0949029F2FCB8871003FCBD6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		094902A12FCB8871003FCBD6 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -233,6 +237,8 @@
 				9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */,
 				9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */,
 				094902B92FCB8875003FCBD6 /* GoSportsTests.swift */,
+				0905A29F2FD4B72800D191E9 /* ModelsParsingTests.swift */,
+				0905A2A12FD4BA9800D191E9 /* SportsPresenterTests.swift */,
 			);
 			path = GoSportsTests;
 			sourceTree = "<group>";
@@ -667,7 +673,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				9FC0827E2FD3BF6100D9CE5B /* CoreDataTestHelper.swift in Sources */,
+				0905A2A22FD4BA9800D191E9 /* SportsPresenterTests.swift in Sources */,
 				9FC082802FD3BF7500D9CE5B /* LocalServiceTests.swift in Sources */,
+				0905A2A02FD4B72800D191E9 /* ModelsParsingTests.swift in Sources */,
 				094902BA2FCB8875003FCBD6 /* GoSportsTests.swift in Sources */,
 				097E9F6A2FD4B0FA0010EA32 /* MockNetwokService.swift in Sources */,
 				097E9F682FD4B0E40010EA32 /* TestMock.swift in Sources */,
