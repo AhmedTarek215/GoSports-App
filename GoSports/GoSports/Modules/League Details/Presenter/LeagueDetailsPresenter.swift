@@ -19,6 +19,9 @@ class LeagueDetailsPresenter {
     var upcomingEvents : EventResponse?
     var latestEvents : EventResponse?
     
+    var teams : [Team]?
+    var tennisPlayers : [TennisPlayer]?
+    
     var isCurrentLeagueFavorite: Bool = false
     
     init(sportType: SportType, league: League, networkService: NetworkServiceProtocol, localService: LocalServiceProtocol) {
@@ -56,15 +59,19 @@ class LeagueDetailsPresenter {
         print("Presenter is telling view to start animating")
         view.startAnimating()
         self.fetchUpcomingEvents()
+        
+        self.sportType == .tennis ? self.fetchTennisPlayers() : self.fetchTeams()
+        
         self.fetchLatestEvents()
-        //view.stopAnimating()
     }
     
-    func setNumberOfItemsInSection(section: Int) -> Int {
-        let itemsCount : Int
+    func setNumberOfItemsInSection(section: Int) -> Int? {
+        let itemsCount : Int?
         switch section {
         case 0:
             itemsCount = upcomingEvents?.events?.count ?? 0
+        case 1:
+            itemsCount = self.sportType == .tennis ? self.tennisPlayers?.count : self.teams?.count
         case 2:
             itemsCount = latestEvents?.events?.count ?? 0
         default:
@@ -84,7 +91,7 @@ class LeagueDetailsPresenter {
             title = "Upcoming Events"
         case 1:
             if sportType == .tennis {
-              title = "Players"
+                title = "Players"
             } else {
                 title = "Teams"
             }
@@ -95,6 +102,29 @@ class LeagueDetailsPresenter {
         }
         
         return title
+    }
+    
+    func didSelectItem(at index: Int) {
+        if sportType == .football {
+            if isConnectedToInternet() {
+                view.navigateToTeamDetails(sportType: self.sportType, team: self.teams![index], league: self.league)
+            } else {
+                view.showNoInternetAlert()
+            }
+            
+        } else {
+            view.showComingSoonAlert()
+        }
+    }
+    
+    func isConnectedToInternet() -> Bool {
+        do {
+            let reachability = try Reachability()
+
+            return reachability.connection != .unavailable
+        } catch {
+            return false
+        }
     }
 }
 
@@ -137,8 +167,43 @@ extension LeagueDetailsPresenter {
         }
     }
     
+    func fetchTeams() {
+        networkService.fetchTeams(sportType: self.sportType!, leagueId: String(self.league!.leagueId)) { response, error in
+            if let error = error {
+                print("Error fetching events: \(error.localizedDescription)")
+                return
+            }
+            
+            if let response = response {
+                self.teams = response.result
+                
+                DispatchQueue.main.async {
+                    self.view.reloadData()
+                }
+            }
+        }
+    }
+    
+    func fetchTennisPlayers() {
+        networkService.fetchTennisPlayers(leagueId: String(league!.leagueId)) { response, error in
+            if let error = error {
+                print("Error fetching events: \(error.localizedDescription)")
+                return
+            }
+            
+            if let response = response {
+                self.tennisPlayers = response.result
+                
+                DispatchQueue.main.async {
+                    self.view.reloadData()
+                }
+            }
+            
+        }
+    }
+    
     func fetchLatestEvents() {
-
+        
         networkService.fetchLatestEvents(sportType: sportType!, leagueId: String(league!.leagueId)) { response , error in
             if let error = error {
                 print("Error fetching events: \(error.localizedDescription)")
