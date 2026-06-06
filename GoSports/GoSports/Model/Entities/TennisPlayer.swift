@@ -9,7 +9,7 @@
 import Foundation
 
 struct TennisPlayerResponse : Decodable {
-    let result : [Player]?
+    let result : [TennisPlayer]?
 }
 
 struct TennisPlayer : Decodable{
