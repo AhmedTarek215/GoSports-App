@@ -58,6 +58,7 @@ class LeagueDetailsViewController: UIViewController {
     }
     
     @IBAction func favoriteBtnPressed(_ sender: Any) {
+        print("I got pressed")
         presenter?.didTapFavorite()
     }
     

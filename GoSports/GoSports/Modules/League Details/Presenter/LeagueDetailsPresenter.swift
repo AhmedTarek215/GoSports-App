@@ -29,12 +29,15 @@ class LeagueDetailsPresenter {
     }
     
     func checkFavoriteState() {
+        print("state checked")
         isCurrentLeagueFavorite = localService.isInDatabase(leagueID: league!.leagueId)
         
         view.setFavoriteState(isFavorite: isCurrentLeagueFavorite)
     }
     
     func didTapFavorite() {
+        print("I'm called")
+        
         if isCurrentLeagueFavorite {
             view.showRemoveFavoriteAlert {
                 self.localService.deleteLeague(leagueID: self.league!.leagueId)
@@ -50,7 +53,7 @@ class LeagueDetailsPresenter {
     }
     
     func fetchEventsAndTeams() {
-        print("Presenter: Telling view to start animating...")
+        print("Presenter is telling view to start animating")
         view.startAnimating()
         self.fetchUpcomingEvents()
         self.fetchLatestEvents()
@@ -159,8 +162,6 @@ extension LeagueDetailsPresenter {
                     self.latestEvents = EventResponse(events: tempEventsArray)
                     
                     print("Latest events are stored successfully")
-                    print(self.latestEvents?.events![0].homeTeam as Any)
-                    print(self.latestEvents?.events!.count as Any)
                     
                     self.view.reloadData()
                     self.view.stopAnimating()

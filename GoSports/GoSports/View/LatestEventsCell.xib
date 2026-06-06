@@ -84,8 +84,8 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3  :  1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d9B-c6-26i">
-                        <rect key="frame" x="149.33333333333334" y="45.333333333333336" width="57.666666666666657" height="31.333333333333336"/>
-                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="26"/>
+                        <rect key="frame" x="147" y="44.333333333333343" width="62" height="33.666666666666657"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
                         <color key="textColor" systemColor="systemGray5Color"/>
                         <nil key="highlightedColor"/>
                     </label>
