@@ -38,6 +38,12 @@ class LatestEventsCell: UICollectionViewCell {
         homeTeamView.layer.cornerRadius = 12
         homeTeamView.layer.masksToBounds = true
         
+        homeTeamLogo.layer.cornerRadius = 4
+        homeTeamLogo.layer.masksToBounds = true
+        
+        awayTeamLogo.layer.cornerRadius = 4
+        awayTeamLogo.layer.masksToBounds = true
+        
     }
     
     func configureCell(event: Event) {
@@ -52,6 +58,6 @@ class LatestEventsCell: UICollectionViewCell {
         homeTeamLogo.kf.setImage(with: homeTeamUrl)
         awayTeamLogo.kf.setImage(with: awayTeamUrl)
         
-        dateAndTimeLabel.text = event.eventDate! + " | " + event.eventTime!
+        dateAndTimeLabel.text = event.eventDate! + "  |  " + event.eventTime!
     }
 }

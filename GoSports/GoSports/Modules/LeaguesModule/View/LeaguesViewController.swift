@@ -143,7 +143,7 @@ extension LeaguesViewController: UISearchBarDelegate {
 extension LeaguesViewController: LeaguesViewProtocol {
     
     func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: League) {
-        let presenter = LeagueDetailsPresenter(sportType: sportType, networkService: NetworkService(), localService: LocalService())
+        let presenter = LeagueDetailsPresenter(sportType: sportType, league: selectedLeague, networkService: NetworkService(), localService: LocalService())
         
         let storyboard = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
         
