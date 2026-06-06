@@ -39,10 +39,7 @@ class PlayerRowCell: UITableViewCell {
         playerPhotoImageView.clipsToBounds = true
         playerPhotoImageView.contentMode = .scaleAspectFill
         playerPhotoImageView.backgroundColor = .systemGray5
-        
-        // Number label styling
-//        numberLabel.font = .systemFont(ofSize: 24, weight: .bold)
-//        numberLabel.textColor = .systemBlue
+
         numberLabel.textAlignment = .center
     }
     
@@ -52,7 +49,8 @@ class PlayerRowCell: UITableViewCell {
         positionLabel.text = player.player_type
         
         // Set player photo placeholder
-        playerPhotoImageView.image = UIImage(systemName: "person.circle.fill")
+        let placeholderImg = "https://media.istockphoto.com/id/1142192548/vector/man-avatar-profile-male-face-silhouette-or-icon-isolated-on-white-background-vector.jpg?s=1024x1024&w=is&k=20&c=ISYAkNv_k8SCN_pHkYWqlWdGSbirhx_yCigo7QC8NAw="
+        playerPhotoImageView.kf.setImage(with: URL(string: player.player_image ?? placeholderImg ), placeholder: UIImage(systemName: "person.circle.fill"))
         playerPhotoImageView.tintColor = .systemGray2
     }
 }

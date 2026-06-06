@@ -130,6 +130,13 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
         tableView.deselectRow(at: indexPath, animated: true)
     }
     
+    func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
+        // Return nil to specific cells -> unclickable
+        // OR
+        // Return indexPath to specific cells -> clickable
+        presenter?.willSelectRow(indexPath: indexPath)
+    }
+    
 }
 
 
