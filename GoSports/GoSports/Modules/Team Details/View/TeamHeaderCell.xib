@@ -52,34 +52,23 @@
                                     </label>
                                 </subviews>
                             </stackView>
-                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="32" translatesAutoresizingMaskIntoConstraints="NO" id="1n6-Fo-pvx">
-                                <rect key="frame" x="68.666666666666671" y="271" width="230.66666666666663" height="19.333333333333314"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="league name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dvh-xA-icD">
-                                        <rect key="frame" x="0.0" y="0.0" width="96.333333333333329" height="19.333333333333332"/>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
-                                        <color key="textColor" systemColor="systemBlueColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CountryLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PcD-Kt-fMt">
-                                        <rect key="frame" x="128.33333333333331" y="0.0" width="102.33333333333331" height="19.333333333333332"/>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
-                                        <color key="textColor" systemColor="systemBlueColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="league name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dvh-xA-icD">
+                                <rect key="frame" x="136" y="274" width="96.333333333333314" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                <color key="textColor" systemColor="systemBlueColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="B51-aZ-wqe" firstAttribute="centerX" secondItem="7L8-Cv-T4w" secondAttribute="centerX" id="2ma-jO-rfN"/>
-                            <constraint firstItem="1n6-Fo-pvx" firstAttribute="centerX" secondItem="7L8-Cv-T4w" secondAttribute="centerX" id="AlF-vb-qzt"/>
                             <constraint firstItem="Q42-Mc-RYe" firstAttribute="centerX" secondItem="7L8-Cv-T4w" secondAttribute="centerX" id="CfW-26-9wD"/>
                             <constraint firstItem="Q42-Mc-RYe" firstAttribute="leading" secondItem="7L8-Cv-T4w" secondAttribute="leading" constant="16" id="HDj-1N-sbV"/>
-                            <constraint firstItem="1n6-Fo-pvx" firstAttribute="top" secondItem="B51-aZ-wqe" secondAttribute="bottom" constant="31.999999999999943" id="Liv-im-5ix"/>
+                            <constraint firstItem="Dvh-xA-icD" firstAttribute="centerX" secondItem="7L8-Cv-T4w" secondAttribute="centerX" id="ON5-4k-Apc"/>
                             <constraint firstAttribute="trailing" secondItem="Q42-Mc-RYe" secondAttribute="trailing" constant="16" id="bpf-i0-Qtr"/>
                             <constraint firstItem="Y9d-z7-jbk" firstAttribute="top" secondItem="7L8-Cv-T4w" secondAttribute="top" constant="24" id="n1H-Dw-ngD"/>
                             <constraint firstItem="Q42-Mc-RYe" firstAttribute="top" secondItem="Y9d-z7-jbk" secondAttribute="bottom" constant="20" id="ngI-9x-vnp"/>
+                            <constraint firstItem="Dvh-xA-icD" firstAttribute="top" secondItem="B51-aZ-wqe" secondAttribute="bottom" constant="35" id="q9l-A5-drB"/>
                             <constraint firstItem="Y9d-z7-jbk" firstAttribute="centerX" secondItem="7L8-Cv-T4w" secondAttribute="centerX" id="zNU-oL-Ces"/>
                             <constraint firstItem="B51-aZ-wqe" firstAttribute="top" secondItem="Q42-Mc-RYe" secondAttribute="bottom" constant="8" id="zbP-oS-UNr"/>
                         </constraints>
@@ -100,7 +89,6 @@
             <connections>
                 <outlet property="cardView" destination="7L8-Cv-T4w" id="JhN-76-Ju6"/>
                 <outlet property="coachLabel" destination="uZ6-8F-gtc" id="hqy-Cv-KL3"/>
-                <outlet property="countryLabel" destination="PcD-Kt-fMt" id="lbf-EP-4De"/>
                 <outlet property="leagueLabel" destination="Dvh-xA-icD" id="ATQ-Ih-7sc"/>
                 <outlet property="teamLogoImageView" destination="Y9d-z7-jbk" id="Mj1-FE-CR9"/>
                 <outlet property="teamNameLabel" destination="Q42-Mc-RYe" id="Ppm-1m-OAm"/>
@@ -115,7 +103,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
