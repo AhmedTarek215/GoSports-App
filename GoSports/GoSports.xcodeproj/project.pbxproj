@@ -54,6 +54,7 @@
 		9FAF83152FCEC81800FABEC7 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */; };
 		9FE3FCA12FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FC9F2FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift */; };
 		9FE3FCA22FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FCA02FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift */; };
+		9FE3FCA52FD3A550002E35CC /* LocalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE3FCA42FD3A542002E35CC /* LocalService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -135,6 +136,7 @@
 		9FAF83142FCEC81800FABEC7 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 		9FE3FC9F2FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LeagueEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
 		9FE3FCA02FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LeagueEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		9FE3FCA42FD3A542002E35CC /* LocalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -244,6 +246,7 @@
 		094902D62FCB89EA003FCBD6 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				9FE3FCA42FD3A542002E35CC /* LocalService.swift */,
 				094902D72FCB8A00003FCBD6 /* NetworkService.swift */,
 			);
 			path = Services;
@@ -569,6 +572,7 @@
 				094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */,
 				9F5BA0662FD003C100A991EB /* SwipeNavigationController.swift in Sources */,
 				094902AA2FCB8871003FCBD6 /* GoSports.xcdatamodeld in Sources */,
+				9FE3FCA52FD3A550002E35CC /* LocalService.swift in Sources */,
 				094902D52FCB89D0003FCBD6 /* League.swift in Sources */,
 				09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */,
 				9FE3FCA12FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift in Sources */,
