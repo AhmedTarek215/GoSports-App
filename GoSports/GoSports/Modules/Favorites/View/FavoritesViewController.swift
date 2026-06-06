@@ -9,8 +9,10 @@ import UIKit
 
 protocol FavoritesViewProtocol: AnyObject {
     
-    func displayLeagues()
-    func showDeleteAlert()
+    func reloadLeaguesTableView()
+    func showDeleteAlert(section: Int, row: Int)
+    func showDeleteSuccessSnackbar(leagueName: String)
+    func showDeleteErrorSnackbar(leagueName: String) 
     
 }
 
@@ -67,12 +69,22 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         
-        return presenter?.numberOfLeaguesInSection(section: section) ?? 0
+        return (presenter?.numberOfLeaguesInSection(section: section) == 0 ? 1 : presenter?.numberOfLeaguesInSection(section: section) ) ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         // fetch specific league with section and row
+        let isEmpty: Bool = presenter?.isSectionEmpty(section: indexPath.section) ?? true
+        if isEmpty {
+            let cell = UITableViewCell()
+            cell.textLabel?.text = "No favorites yet"
+            cell.textLabel?.textAlignment = .center
+            cell.textLabel?.textColor = .gray
+            cell.selectionStyle = .none
+            return cell
+        }
+        
         let league = presenter?.league(section: indexPath.section, row: indexPath.row)
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "LeagueTableViewCell") as! LeagueTableViewCell
@@ -96,7 +108,17 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         
-        return presenter?.isSectionEmpty(section: indexPath.section) ?? false ? 60 : 88 // 80 + 8 spacing
+        return (presenter?.isSectionEmpty(section: indexPath.section) ?? false) ? 60 : 88 // 80 + 8 spacing
+    }
+    
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { (action, view, completion) in
+            // Handle deletion
+            self.presenter?.requestDeleteConfirmation(section: indexPath.section, row: indexPath.row)
+            completion(true)
+        }
+        
+        return UISwipeActionsConfiguration(actions: [deleteAction])
     }
     
     
@@ -104,11 +126,11 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
 
 
 extension FavoritesViewController: FavoritesViewProtocol {
-    func displayLeagues() {
+    func reloadLeaguesTableView() {
         leaguesTableView.reloadData()
     }
     
-    func showDeleteAlert() {
+    func showDeleteAlert(section: Int, row: Int) {
         
         let alert = UIAlertController(
             title: "Delete League",
@@ -117,7 +139,7 @@ extension FavoritesViewController: FavoritesViewProtocol {
         )
         // Delete action (destructive style makes it red)
         let deleteAction = UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
-//            self?.presenter?.deleteLeague(leagueID: )
+            self?.presenter?.deleteLeague(section: section, row: row)
         }
         
         // Cancel action
@@ -129,5 +151,37 @@ extension FavoritesViewController: FavoritesViewProtocol {
         present(alert, animated: true)
     }
     
+    func showDeleteSuccessSnackbar(leagueName: String) {
+        showSnackbar(
+            message: "✅ League deleted successfully",
+            duration: .short
+        )
+    }
+    
+    func showDeleteErrorSnackbar(leagueName: String) {
+        showSnackbar(
+            message: "❌ Failed to delete League",
+            duration: .short
+        )
+    }
+    
+    // MARK: - Private Methods
+    
+    private func showSnackbar(message: String,
+                              actionTitle: String? = nil,
+                              duration: SnackbarView.SnackbarDuration = .short,
+                              action: (() -> Void)? = nil) {
+        
+        let snackbar = SnackbarView(
+            message: message,
+            actionTitle: actionTitle,
+            duration: duration,
+            actionHandler: action
+        )
+        
+        // Optional: Add haptic feedback
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+    }
     
 }

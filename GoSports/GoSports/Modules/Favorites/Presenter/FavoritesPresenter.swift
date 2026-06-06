@@ -5,6 +5,8 @@
 //  Created by Youssef Abd El-Fatah on 06/06/2026.
 //
 
+import UIKit
+
 class FavoritesPresenter {
     
     // MARK: - Properties
@@ -34,11 +36,15 @@ class FavoritesPresenter {
         basketballLeagues = localService.fetchLeagues(sportType: .basketball)
         cricketLeagues = localService.fetchLeagues(sportType: .cricket)
         tennisLeagues = localService.fetchLeagues(sportType: .tennis)
-        view?.displayLeagues()
+        
 //        let added = localService.addLeague(league: League(leagueId: 3, leagueName: "My basketball League", leagueLogo: "basketball"), sportType: .basketball)
 //        let added2 = localService.addLeague(league: League(leagueId: 4, leagueName: "My cricket League", leagueLogo: "cricket"), sportType: .cricket)
 //        let added3 = localService.addLeague(league: League(leagueId: 5, leagueName: "My football League 2", leagueLogo: "football"), sportType: .football)
 //        let added4 = localService.addLeague(league: League(leagueId: 6, leagueName: "My tennis League", leagueLogo: "tennis"), sportType: .tennis)
+//        let deleted = localService.deleteLeague(leagueID: 5)
+//        if deleted { print("Item 6 deleted")}
+//        else { print("error")}
+        view?.reloadLeaguesTableView()
         
     }
     
@@ -50,10 +56,8 @@ class FavoritesPresenter {
             basketballLeagues.count
         case 2:
             cricketLeagues.count
-        case 3:
-            tennisLeagues.count
         default:
-            0
+            tennisLeagues.count
         }
     }
     
@@ -65,10 +69,8 @@ class FavoritesPresenter {
             basketballLeagues[row]
         case 2:
             cricketLeagues[row]
-        case 3:
-            tennisLeagues[row]
         default:
-            footballLeagues[row]
+            tennisLeagues[row]
         }
     }
     
@@ -85,16 +87,25 @@ class FavoritesPresenter {
         }
     }
     
-    func deleteLeague(leagueID: Int) {
-        
-        let deleted = localService.deleteLeague(leagueID: leagueID)
+    func requestDeleteConfirmation(section: Int, row: Int) {
+        view?.showDeleteAlert(section: section, row: row)
     }
     
-    func handleEmptySections() {
-        
+    func deleteLeague(section: Int, row: Int) {
+        let leagueToDelete = league(section: section, row: row)
+        let deleted = localService.deleteLeague(leagueID: Int(leagueToDelete.id))
+        if deleted {
+            fetchLeaguesForEachSection()
+            view?.reloadLeaguesTableView()
+            view?.showDeleteSuccessSnackbar(leagueName: leagueToDelete.name ?? "No Name")
+        } else {
+            view?.showDeleteErrorSnackbar(leagueName: leagueToDelete.name ?? "No Name")
+        }
     }
     
-    // MARK: - Public Methods
     
     
+    // MARK: - Private Methods
+    
+
 }
