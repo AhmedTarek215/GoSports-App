@@ -12,7 +12,9 @@ protocol FavoritesViewProtocol: AnyObject {
     func reloadLeaguesTableView()
     func showDeleteAlert(section: Int, row: Int)
     func showDeleteSuccessSnackbar(leagueName: String)
-    func showDeleteErrorSnackbar(leagueName: String) 
+    func showDeleteErrorSnackbar(leagueName: String)
+    func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: LeagueEntity)
+    func showNoInternetAlert()
     
 }
 
@@ -30,8 +32,6 @@ class FavoritesViewController: UIViewController {
         // Attaching presenter with view
         presenter = FavoritesPresenter(localService: LocalService())
         presenter?.setView(view: self)
-        // fetch leagues
-//        presenter?.fetchLeaguesForEachSection()
 
     }
     
@@ -125,6 +125,10 @@ extension FavoritesViewController: UITableViewDelegate, UITableViewDataSource {
         return UISwipeActionsConfiguration(actions: [deleteAction])
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        presenter?.didSelectLeague(section: indexPath.section, row: indexPath.row)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
     
 }
 
@@ -169,6 +173,30 @@ extension FavoritesViewController: FavoritesViewProtocol {
         )
     }
     
+    func navigateToLeagueDetailsViewController(sportType: SportType, selectedLeague: LeagueEntity) {
+        let tempLeague = League(leagueId: Int(selectedLeague.id), leagueName: selectedLeague.name, leagueLogo: selectedLeague.logo)
+        let presenter = LeagueDetailsPresenter(sportType: sportType, league: tempLeague, networkService: NetworkService(), localService: LocalService())
+        
+        let storyboard = UIStoryboard(name: "LeagueDetailsScreen", bundle: nil)
+        
+        let leagueDetailsVC = storyboard.instantiateViewController(withIdentifier: "LeagueDetailsViewController") as! LeagueDetailsViewController
+        
+        leagueDetailsVC.configure(with: presenter)
+        
+        navigationController?.pushViewController(leagueDetailsVC, animated: true)
+    }
+    
+    func showNoInternetAlert() {
+        let alert = UIAlertController(title: "No Internet!",
+                                      message: "Please check your internet connection",
+                                      preferredStyle: .alert)
+        
+        let okBtn = UIAlertAction(title: "OK", style: .default)
+        alert.addAction(okBtn)
+        
+        present(alert, animated: true)
+    }
+    
     // MARK: - Private Methods
     
     private func showSnackbar(message: String,
@@ -176,7 +204,7 @@ extension FavoritesViewController: FavoritesViewProtocol {
                               duration: SnackbarView.SnackbarDuration = .short,
                               action: (() -> Void)? = nil) {
         
-        let snackbar = SnackbarView(
+        _ = SnackbarView(
             message: message,
             actionTitle: actionTitle,
             duration: duration,
