@@ -53,6 +53,18 @@ class LeagueTableViewCell: UITableViewCell {
         }
     }
     
+    func configure(with leagueEntity: LeagueEntity) {
+        self.leagueNameLabel.text = leagueEntity.name
+        
+        // Set placeholder image - replace with actual image loading
+        if leagueEntity.logo != nil {
+            // Use SDWebImage or URLSession here
+            self.leagueImageView.kf.setImage(with: URL(string: leagueEntity.logo!),placeholder: UIImage(named: "Football"))
+        } else {
+            self.leagueImageView.image = UIImage(named: "Football")
+        }
+    }
+    
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
         
