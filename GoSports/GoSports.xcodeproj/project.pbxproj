@@ -33,6 +33,8 @@
 		097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */; };
 		097CCD132FCF5D1B00D81102 /* SectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CCD112FCF5D1B00D81102 /* SectionHeaderView.swift */; };
 		097CCD142FCF5D1B00D81102 /* SectionHeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 097CCD122FCF5D1B00D81102 /* SectionHeaderView.xib */; };
+		097E9F682FD4B0E40010EA32 /* TestMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E9F672FD4B0E40010EA32 /* TestMock.swift */; };
+		097E9F6A2FD4B0FA0010EA32 /* MockNetwokService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E9F692FD4B0FA0010EA32 /* MockNetwokService.swift */; };
 		097EC3CA2FD1BDBA004C3581 /* SportType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097EC3C92FD1BDBA004C3581 /* SportType.swift */; };
 		097EC3D52FD1C0F5004C3581 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3D42FD1C0F5004C3581 /* Kingfisher */; };
 		097EC3D82FD1C109004C3581 /* Reachability in Frameworks */ = {isa = PBXBuildFile; productRef = 097EC3D72FD1C109004C3581 /* Reachability */; };
@@ -127,6 +129,8 @@
 		097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueDetailsViewController.swift; sourceTree = "<group>"; };
 		097CCD112FCF5D1B00D81102 /* SectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeaderView.swift; sourceTree = "<group>"; };
 		097CCD122FCF5D1B00D81102 /* SectionHeaderView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionHeaderView.xib; sourceTree = "<group>"; };
+		097E9F672FD4B0E40010EA32 /* TestMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestMock.swift; sourceTree = "<group>"; };
+		097E9F692FD4B0FA0010EA32 /* MockNetwokService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockNetwokService.swift; sourceTree = "<group>"; };
 		097EC3C92FD1BDBA004C3581 /* SportType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportType.swift; sourceTree = "<group>"; };
 		098E933B2FCCB3DA00FC7E5F /* SportsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsViewController.swift; sourceTree = "<group>"; };
 		098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsPresenter.swift; sourceTree = "<group>"; };
@@ -225,6 +229,7 @@
 		094902B82FCB8875003FCBD6 /* GoSportsTests */ = {
 			isa = PBXGroup;
 			children = (
+				097E9F662FD4AB2F0010EA32 /* Mocks */,
 				9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */,
 				9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */,
 				094902B92FCB8875003FCBD6 /* GoSportsTests.swift */,
@@ -332,6 +337,15 @@
 				0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */,
 			);
 			path = Presenter;
+			sourceTree = "<group>";
+		};
+		097E9F662FD4AB2F0010EA32 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				097E9F672FD4B0E40010EA32 /* TestMock.swift */,
+				097E9F692FD4B0FA0010EA32 /* MockNetwokService.swift */,
+			);
+			path = Mocks;
 			sourceTree = "<group>";
 		};
 		097EC3CC2FD1C0CB004C3581 /* Frameworks */ = {
@@ -655,6 +669,8 @@
 				9FC0827E2FD3BF6100D9CE5B /* CoreDataTestHelper.swift in Sources */,
 				9FC082802FD3BF7500D9CE5B /* LocalServiceTests.swift in Sources */,
 				094902BA2FCB8875003FCBD6 /* GoSportsTests.swift in Sources */,
+				097E9F6A2FD4B0FA0010EA32 /* MockNetwokService.swift in Sources */,
+				097E9F682FD4B0E40010EA32 /* TestMock.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

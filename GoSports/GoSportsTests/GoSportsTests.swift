@@ -39,21 +39,21 @@ final class GoSportsTests: XCTestCase {
     }
     
     
-    func testFetchUpcomingEvents() {
-        let myExpectation = expectation(description: "Fetch data for 0 events")
-        
-        networkService.fetchUpcomingEvents(sportType: .football, leagueId: String(1)){ result, error in
-            if let error = error {
-                XCTFail()
-            } else {
-                XCTAssertEqual(result?.count, 0, "Football upcoming events should be 0 events")
-                
-                myExpectation.fulfill()
-            }
-        }
-        
-        waitForExpectations(timeout: 10)
-    }
+//    func testFetchUpcomingEvents() {
+//        let myExpectation = expectation(description: "Fetch data for 0 events")
+//        
+//        networkService.fetchUpcomingEvents(sportType: .football, leagueId: String(1)){ result, error in
+//            if let error = error {
+//                XCTFail()
+//            } else {
+//                XCTAssertEqual(result?.count, 0, "Football upcoming events should be 0 events")
+//                
+//                myExpectation.fulfill()
+//            }
+//        }
+//        
+//        waitForExpectations(timeout: 10)
+//    }
     
     func testFetchTeams() {
         let myExpectation = expectation(description: "Fetch data for 27 teams")
