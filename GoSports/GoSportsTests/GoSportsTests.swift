@@ -54,4 +54,20 @@ final class GoSportsTests: XCTestCase {
         
         waitForExpectations(timeout: 10)
     }
+    
+    func testFetchTeams() {
+        let myExpectation = expectation(description: "Fetch data for 27 teams")
+        
+        networkService.fetchTeams(sportType: .football, leagueId: String(5)){ result, error in
+            if let error = error {
+                XCTFail()
+            } else {
+                XCTAssertEqual(result?.result?.count, 27, "Teams should be 27 teams")
+                
+                myExpectation.fulfill()
+            }
+        }
+        
+        waitForExpectations(timeout: 10)
+    }
 }

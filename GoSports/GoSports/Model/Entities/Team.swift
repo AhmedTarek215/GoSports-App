@@ -6,14 +6,14 @@
 //
 
 
-import UIKit
+import Foundation
 
-struct Team {
-    let id: Int?
-    let name: String
-    let logo: String?
-    let coach: String
-    let league: String
-    let country: String
-    
+struct TeamResponse : Decodable {
+    let result : [Team]?
+}
+
+struct Team : Decodable{
+    let team_key : String?
+    let team_name : String?
+    let team_logo : String?
 }
