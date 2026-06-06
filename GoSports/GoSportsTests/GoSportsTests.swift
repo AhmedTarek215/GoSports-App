@@ -70,4 +70,38 @@ final class GoSportsTests: XCTestCase {
         
         waitForExpectations(timeout: 10)
     }
+    
+    func testFetchTennisPlayers() {
+        let myExpectation = expectation(description: "Fetch data for 32 players")
+        
+        networkService.fetchTennisPlayers(leagueId: String(2833)) { result, error in
+            if let error = error {
+                XCTFail()
+            } else {
+                XCTAssertEqual(result?.result?.count, 32, "Tennis players should be 32 players")
+                
+                myExpectation.fulfill()
+            }
+            
+        }
+        
+        waitForExpectations(timeout: 10)
+    }
+    
+    func testFetchFootballPlayers() {
+        let myExpectation = expectation(description: "Fetch data for 34 players")
+        
+        networkService.fetchFootballPlayers(teamId: String(96)) { result, error in
+            if let error = error {
+                XCTFail()
+            } else {
+                XCTAssertEqual(result?.result?[0].players?.count, 34, "football players should be 34 players")
+                
+                myExpectation.fulfill()
+            }
+            
+        }
+        
+        waitForExpectations(timeout: 10)
+    }
 }

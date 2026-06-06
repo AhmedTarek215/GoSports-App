@@ -60,7 +60,7 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
         case 0:
             let cell = tableView.dequeueReusableCell(withIdentifier: "TeamHeaderCell") as! TeamHeaderCell
             
-            cell.configure(with: Team(team_key: "1", team_name: "Youssef's Team", team_logo: "football"), coach: Coach(coach_name: "Youssef"), leagueName: "My League")
+            cell.configure(with: Team(team_key: 1, team_name: "Youssef's Team", team_logo: "football"), coach: Coach(coach_name: "Youssef"), leagueName: "My League")
             
             return cell
         default:
