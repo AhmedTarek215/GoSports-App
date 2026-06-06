@@ -12,15 +12,52 @@ import Reachability
 class LeagueDetailsPresenter {
     weak var view : LeagueDetailsViewProtocol!
     let networkService : NetworkServiceProtocol!
+    let localService : LocalServiceProtocol!
     
     var sportType : SportType?
     var league : League?
     var upcomingEvents : EventResponse?
     var latestEvents : EventResponse?
     
-    init(view: LeagueDetailsViewProtocol!, networkService: NetworkServiceProtocol!) {
-        self.view = view
+    var isCurrentLeagueFavorite: Bool = false
+    
+    init(sportType: SportType, league: League, networkService: NetworkServiceProtocol, localService: LocalServiceProtocol) {
+        self.sportType = sportType
+        self.league = league
         self.networkService = networkService
+        self.localService = localService
+    }
+    
+    func checkFavoriteState() {
+        print("state checked")
+        isCurrentLeagueFavorite = localService.isInDatabase(leagueID: league!.leagueId)
+        
+        view.setFavoriteState(isFavorite: isCurrentLeagueFavorite)
+    }
+    
+    func didTapFavorite() {
+        print("I'm called")
+        
+        if isCurrentLeagueFavorite {
+            view.showRemoveFavoriteAlert {
+                self.localService.deleteLeague(leagueID: self.league!.leagueId)
+                self.isCurrentLeagueFavorite = false
+                self.view.setFavoriteState(isFavorite: self.isCurrentLeagueFavorite)
+            }
+            
+        } else {
+            self.isCurrentLeagueFavorite = localService.addLeague(league: self.league!, sportType: self.sportType!)
+            
+            view.setFavoriteState(isFavorite: isCurrentLeagueFavorite)
+        }
+    }
+    
+    func fetchEventsAndTeams() {
+        print("Presenter is telling view to start animating")
+        view.startAnimating()
+        self.fetchUpcomingEvents()
+        self.fetchLatestEvents()
+        //view.stopAnimating()
     }
     
     func setNumberOfItemsInSection(section: Int) -> Int {
@@ -33,6 +70,8 @@ class LeagueDetailsPresenter {
         default:
             itemsCount = 0
         }
+        
+        print("Hey I'm called succesfully")
         
         return itemsCount
     }
@@ -83,8 +122,16 @@ extension LeagueDetailsPresenter {
                     
                     self.upcomingEvents = EventResponse(events: tempEventsArray)
                     
+                    print("Upcoming events are stored successfully")
+                    
+                    self.view.reloadData()
+                    
                 } else {
                     self.upcomingEvents = EventResponse(events: [])
+                    
+                    print("No upcomping events")
+                    
+                    self.view.reloadData()
                 }
             }
         }
@@ -107,12 +154,23 @@ extension LeagueDetailsPresenter {
                         let event = Event.parseJson(sportType: self.sportType!, json: event)
                         
                         tempEventsArray.append(event)
+                        
                     }
                     
                     self.latestEvents = EventResponse(events: tempEventsArray)
                     
+                    print("Latest events are stored successfully")
+                    
+                    self.view.reloadData()
+                    self.view.stopAnimating()
+                    
                 } else {
                     self.latestEvents = EventResponse(events: [])
+                    
+                    print("No latest events")
+                    
+                    self.view.reloadData()
+                    self.view.stopAnimating()
                 }
             }
         }

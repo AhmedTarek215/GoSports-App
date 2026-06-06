@@ -20,7 +20,7 @@ class SportsViewController: UICollectionViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        presenter = SportsPresenter(view: self, networkService: NetworkService())
+        presenter = SportsPresenter(view: self)
         
         self.registerCell()
     }

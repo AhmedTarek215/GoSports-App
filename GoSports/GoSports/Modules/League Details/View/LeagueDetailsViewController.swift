@@ -11,10 +11,14 @@ import Kingfisher
 protocol LeagueDetailsViewProtocol: AnyObject {
     func startAnimating()
     func stopAnimating()
+    func setFavoriteState(isFavorite: Bool)
+    func showRemoveFavoriteAlert(onRemoveTapped: @escaping () -> Void)
+    func reloadData()
 }
 
 class LeagueDetailsViewController: UIViewController {
-
+    
+    @IBOutlet weak var favoriteBtn: UIButton!
     @IBOutlet weak var leagueLabel: UILabel!
     @IBOutlet weak var leagueLogo: UIImageView!
     @IBOutlet weak var backGroundView: UIView!
@@ -28,24 +32,34 @@ class LeagueDetailsViewController: UIViewController {
         super.viewDidLoad()
         
         // Do any additional setup after loading the view.
-        presenter = LeagueDetailsPresenter(view: self, networkService: NetworkService())
+        leagueLogo.layer.cornerRadius = 21
+        leagueLogo.layer.masksToBounds = true
+        
+        presenter?.fetchEventsAndTeams()
         
         self.setTopViewDetails()
+        
+        self.presenter?.checkFavoriteState()
         
         self.setupCompositionalLayoutView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-
-        // Remove back button and re-enable swipe gesture
+        
         title = ""
+        
         navigationItem.hidesBackButton = true
     }
-
+    
+    func configure(with presenter: LeagueDetailsPresenter) {
+        self.presenter = presenter
+        presenter.view = self
+    }
     
     @IBAction func favoriteBtnPressed(_ sender: Any) {
-        print("Favorite Pressed")
+        print("I got pressed")
+        presenter?.didTapFavorite()
     }
     
 }
@@ -57,24 +71,52 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        presenter?.setNumberOfItemsInSection(section: section) ?? 0
+        let count = presenter?.setNumberOfItemsInSection(section: section) ?? 0
+        
+        return count == 0 ? 1 : count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        var cell : UICollectionViewCell!
+        let actualCount = presenter?.setNumberOfItemsInSection(section: indexPath.section) ?? 0
+        
+        if actualCount == 0 {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "EmptyStateCell", for: indexPath) as! EmptyStateCell
+            
+            switch indexPath.section {
+            case 0: cell.configureCell(title: "No upcoming events for this week")
+            case 1: cell.configureCell(title: "No teams available")
+            default: cell.configureCell(title: "No latest events for the last week")
+            }
+            
+            return cell
+        }
         
         switch indexPath.section {
         case 0:
-            cell = collectionView.dequeueReusableCell(withReuseIdentifier: "UpcomingEventsCell", for: indexPath) as? UpcomingEventsCell
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "UpcomingEventsCell", for: indexPath) as! UpcomingEventsCell
             cell.layer.cornerRadius = 12
+            
+            let event = presenter?.upcomingEvents?.events![indexPath.item]
+            
+            cell.configureCell(event: event!)
+            
+            return cell
         case 1:
-            cell = collectionView.dequeueReusableCell(withReuseIdentifier: "TeamCell", for: indexPath) as? TeamCell
-        default:
-            cell = collectionView.dequeueReusableCell(withReuseIdentifier: "LatestEventsCell", for: indexPath) as? LatestEventsCell
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "TeamCell", for: indexPath) as! TeamCell
             cell.layer.cornerRadius = 12
+            
+            return cell
+        default:
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "LatestEventsCell", for: indexPath) as! LatestEventsCell
+            cell.layer.cornerRadius = 12
+            
+            let event = presenter?.latestEvents?.events![indexPath.item]
+            
+            cell.configureCell(event: event!)
+            
+            return cell
         }
-    
-        return cell
+        
     }
     
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
@@ -119,9 +161,17 @@ extension LeagueDetailsViewController {
         
         detailsCollectionView.register(UINib(nibName: "LatestEventsCell", bundle: nil), forCellWithReuseIdentifier: "LatestEventsCell")
         
+        detailsCollectionView.register(UINib(nibName: "EmptyStateCell", bundle: nil), forCellWithReuseIdentifier: "EmptyStateCell")
+        
         detailsCollectionView.register(UINib(nibName: "SectionHeaderView", bundle: nil), forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "SectionHeaderView")
         
         let layout = UICollectionViewCompositionalLayout { index, environment in
+            
+            let actualCount = self.presenter?.setNumberOfItemsInSection(section: index) ?? 0
+            if actualCount == 0 {
+                return self.setupEmptyStateSection()
+            }
+            
             switch index {
             case 0:
                 return self.setupUpcomingEventsSection()
@@ -150,12 +200,12 @@ extension LeagueDetailsViewController {
         
         let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(46))
         
-        let sectionHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: headerSize, 
+        let sectionHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: headerSize,
                                                                         elementKind: UICollectionView.elementKindSectionHeader,
                                                                         alignment: .top)
         
         section.boundarySupplementaryItems = [sectionHeader]
-
+        
         return section
     }
     
@@ -179,7 +229,7 @@ extension LeagueDetailsViewController {
                                                                         alignment: .top)
         
         section.boundarySupplementaryItems = [sectionHeader]
-
+        
         
         return section
     }
@@ -189,7 +239,7 @@ extension LeagueDetailsViewController {
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .fractionalHeight(1))
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
         
-        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(135))
+        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(145))
         let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [item])
         group.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 16, trailing: 8)
         
@@ -204,21 +254,50 @@ extension LeagueDetailsViewController {
                                                                         alignment: .top)
         
         section.boundarySupplementaryItems = [sectionHeader]
-
+        
+        
+        return section
+    }
+    
+    func setupEmptyStateSection() -> NSCollectionLayoutSection {
+        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .fractionalHeight(1))
+        let item = NSCollectionLayoutItem(layoutSize: itemSize)
+        
+        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(100))
+        let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
+        
+        let section = NSCollectionLayoutSection(group: group)
+        section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 20, trailing: 16)
+        
+        let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(46))
+        let sectionHeader = NSCollectionLayoutBoundarySupplementaryItem(
+            layoutSize: headerSize,
+            elementKind: UICollectionView.elementKindSectionHeader,
+            alignment: .top
+        )
+        
+        section.boundarySupplementaryItems = [sectionHeader]
         
         return section
     }
 }
 
 extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
-    func startAnimating()
-    {
-        indictor.center = view .center
-        self .view.addSubview(indictor)
-        
+    func startAnimating() {
         self.detailsCollectionView.isHidden = true
         
-        indictor.startAnimating()
+        self.view.addSubview(self.indictor)
+        
+        self.indictor.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            self.indictor.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+            self.indictor.centerYAnchor.constraint(equalTo: self.view.centerYAnchor)
+        ])
+        
+        self.view.bringSubviewToFront(self.indictor)
+        
+        self.indictor.startAnimating()
     }
     
     func stopAnimating()
@@ -227,6 +306,31 @@ extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
         indictor.removeFromSuperview()
         
         self.detailsCollectionView.isHidden = false
+    }
+    
+    func setFavoriteState(isFavorite: Bool) {
+        self.favoriteBtn.isSelected = isFavorite
+    }
+    
+    func showRemoveFavoriteAlert(onRemoveTapped: @escaping () -> Void) {
+        let alert = UIAlertController(title: "Remove Favorite", message: "Are you sure you want to remove this league from favorites ?", preferredStyle: .alert)
+        
+        let cancelBtn = UIAlertAction(title: "Cancel", style: .cancel, handler: nil)
+        
+        let removeBtn = UIAlertAction(title: "Remove", style: .default) { _ in
+            onRemoveTapped()
+        }
+        
+        alert.addAction(cancelBtn)
+        alert.addAction(removeBtn)
+        
+        self.present(alert, animated: true, completion: nil)
+    }
+    
+    func reloadData() {
+        DispatchQueue.main.async {
+            self.detailsCollectionView.reloadData()
+        }
     }
     
     func setTopViewDetails(){

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -21,36 +21,36 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="95d-EX-rGk">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="127"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="0zn-2X-O3J">
-                                        <rect key="frame" x="16" y="74.666666666666671" width="34" height="32.666666666666671"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="0zn-2X-O3J">
+                                        <rect key="frame" x="16" y="69" width="42" height="40.666666666666671"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="34" id="S21-4Z-lhM"/>
-                                            <constraint firstAttribute="width" constant="34" id="bwl-pf-jgU"/>
+                                            <constraint firstAttribute="height" constant="42" id="S21-4Z-lhM"/>
+                                            <constraint firstAttribute="width" constant="42" id="bwl-pf-jgU"/>
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4fr-PW-E1i">
-                                        <rect key="frame" x="62" y="76" width="271" height="30"/>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="25"/>
+                                        <rect key="frame" x="70" y="76.333333333333329" width="259" height="25.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="21"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="miS-tl-9QK">
-                                        <rect key="frame" x="345" y="75" width="32" height="32"/>
+                                        <rect key="frame" x="341" y="71" width="36" height="36"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="32" id="HfT-x5-BkV"/>
-                                            <constraint firstAttribute="height" constant="32" id="TZZ-U0-whY"/>
+                                            <constraint firstAttribute="width" constant="36" id="HfT-x5-BkV"/>
+                                            <constraint firstAttribute="height" constant="36" id="TZZ-U0-whY"/>
                                         </constraints>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                         <state key="normal" title="Button" image="heart-regular"/>
                                         <state key="selected" image="heart-solid"/>
                                         <connections>
-                                            <action selector="favoriteBtnPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="5CP-cp-Kww"/>
+                                            <action selector="favoriteBtnPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="3cT-vb-plf"/>
                                         </connections>
                                     </button>
                                 </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstItem="0zn-2X-O3J" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="top" constant="74" id="65x-dl-3qc"/>
+                                    <constraint firstItem="0zn-2X-O3J" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="top" constant="68" id="65x-dl-3qc"/>
                                     <constraint firstItem="miS-tl-9QK" firstAttribute="centerY" secondItem="4fr-PW-E1i" secondAttribute="centerY" id="6dk-W9-ecu"/>
                                     <constraint firstAttribute="height" constant="127" id="Bcp-cN-fWL"/>
                                     <constraint firstItem="miS-tl-9QK" firstAttribute="leading" secondItem="4fr-PW-E1i" secondAttribute="trailing" constant="12" id="CT6-RU-6C4"/>
@@ -61,7 +61,7 @@
                                 </constraints>
                             </view>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="0Pd-gF-qdZ">
-                                <rect key="frame" x="0.0" y="127" width="393" height="691"/>
+                                <rect key="frame" x="0.0" y="131" width="393" height="687"/>
                                 <color key="backgroundColor" systemColor="systemGray6Color"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="0Zn-Wu-Fqy">
                                     <size key="itemSize" width="128" height="128"/>
@@ -94,6 +94,14 @@
                                             <autoresizingMask key="autoresizingMask"/>
                                         </collectionViewCellContentView>
                                     </collectionViewCell>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="EmptyStateCell" id="Fp2-Tt-68O" customClass="EmptyStateCell" customModule="GoSports" customModuleProvider="target">
+                                        <rect key="frame" x="138" y="138" width="128" height="128"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="YO7-hV-ZGT">
+                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </collectionViewCellContentView>
+                                    </collectionViewCell>
                                 </cells>
                                 <collectionReusableView key="sectionFooterView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="SectionHeaderView" id="YMi-nv-dNi" customClass="SectionHeaderView" customModule="GoSports" customModuleProvider="target">
                                     <rect key="frame" x="0.0" y="266" width="393" height="50"/>
@@ -113,13 +121,14 @@
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="95d-EX-rGk" secondAttribute="trailing" id="M5c-3N-CNd"/>
                             <constraint firstItem="0Pd-gF-qdZ" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="OYU-Fo-HzY"/>
                             <constraint firstItem="95d-EX-rGk" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="ZQS-RK-z5s"/>
-                            <constraint firstItem="0Pd-gF-qdZ" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="bottom" id="cxZ-fH-qfy"/>
+                            <constraint firstItem="0Pd-gF-qdZ" firstAttribute="top" secondItem="95d-EX-rGk" secondAttribute="bottom" constant="4" id="cxZ-fH-qfy"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="0Pd-gF-qdZ" secondAttribute="trailing" id="xQW-JD-s1c"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="backGroundView" destination="95d-EX-rGk" id="LFA-6a-VAf"/>
                         <outlet property="detailsCollectionView" destination="0Pd-gF-qdZ" id="RdJ-DD-Q2q"/>
+                        <outlet property="favoriteBtn" destination="miS-tl-9QK" id="NDB-jM-i6e"/>
                         <outlet property="leagueLabel" destination="4fr-PW-E1i" id="0zN-JO-hoR"/>
                         <outlet property="leagueLogo" destination="0zn-2X-O3J" id="lYS-fQ-A32"/>
                     </connections>
@@ -132,7 +141,7 @@
     <resources>
         <image name="heart-regular" width="640" height="640"/>
         <image name="heart-solid" width="640" height="640"/>
-        <image name="square.and.arrow.up.circle" catalog="system" width="128" height="123"/>
+        <image name="square.and.arrow.up.circle" catalog="system" width="32" height="32"/>
         <systemColor name="systemGray6Color">
             <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

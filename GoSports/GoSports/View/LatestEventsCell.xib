@@ -32,9 +32,9 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gTK-xb-Hwt">
-                        <rect key="frame" x="44" y="37" width="48" height="48"/>
+                        <rect key="frame" x="38" y="37" width="48" height="48"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="mzg-oG-NVl">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="mzg-oG-NVl">
                                 <rect key="frame" x="8" y="8.9999999999999982" width="32" height="30.666666666666664"/>
                             </imageView>
                         </subviews>
@@ -49,9 +49,9 @@
                         </constraints>
                     </view>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rbw-Ea-yMy">
-                        <rect key="frame" x="264" y="37" width="48" height="48"/>
+                        <rect key="frame" x="270" y="37" width="48" height="48"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Kgg-7V-Lwy">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="square.and.arrow.up.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Kgg-7V-Lwy">
                                 <rect key="frame" x="8" y="8.9999999999999982" width="32" height="30.666666666666664"/>
                             </imageView>
                         </subviews>
@@ -65,8 +65,8 @@
                             <constraint firstItem="Kgg-7V-Lwy" firstAttribute="top" secondItem="rbw-Ea-yMy" secondAttribute="top" constant="8" id="tYT-As-uvg"/>
                         </constraints>
                     </view>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HDI-Qp-7mb">
-                        <rect key="frame" x="38" y="90.666666666666671" width="60" height="14.333333333333329"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HDI-Qp-7mb">
+                        <rect key="frame" x="32" y="100.66666666666667" width="60" height="14.333333333333329"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="60" id="s1q-5V-a1S"/>
                         </constraints>
@@ -74,8 +74,8 @@
                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KL1-dh-0RC">
-                        <rect key="frame" x="258" y="90" width="60" height="15"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KL1-dh-0RC">
+                        <rect key="frame" x="264" y="100.66666666666667" width="60" height="14.333333333333329"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="60" id="BKq-ZR-oF6"/>
                         </constraints>
@@ -84,8 +84,8 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3  :  1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d9B-c6-26i">
-                        <rect key="frame" x="140" y="40.666666666666664" width="76" height="40.999999999999993"/>
-                        <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                        <rect key="frame" x="147" y="44.333333333333343" width="62" height="33.666666666666657"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
                         <color key="textColor" systemColor="systemGray5Color"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -96,17 +96,17 @@
                 <constraint firstItem="rbw-Ea-yMy" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="2V4-so-dWD"/>
                 <constraint firstItem="ntp-gT-rac" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="2da-ZC-iN9"/>
                 <constraint firstItem="d9B-c6-26i" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="8eV-bk-BCI"/>
-                <constraint firstItem="KL1-dh-0RC" firstAttribute="bottom" secondItem="rbw-Ea-yMy" secondAttribute="bottom" constant="20" id="Amq-DL-e1N"/>
+                <constraint firstItem="KL1-dh-0RC" firstAttribute="bottom" secondItem="rbw-Ea-yMy" secondAttribute="bottom" constant="30" id="Amq-DL-e1N"/>
                 <constraint firstAttribute="trailing" secondItem="Poz-Er-n5B" secondAttribute="trailing" constant="16" id="Cbh-AH-nfP"/>
                 <constraint firstAttribute="trailing" secondItem="ntp-gT-rac" secondAttribute="trailing" id="KRC-GA-92O"/>
                 <constraint firstItem="Poz-Er-n5B" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="16" id="NIG-B5-1RD"/>
                 <constraint firstAttribute="bottom" secondItem="ntp-gT-rac" secondAttribute="bottom" id="Ny3-QB-F15"/>
                 <constraint firstItem="KL1-dh-0RC" firstAttribute="centerX" secondItem="rbw-Ea-yMy" secondAttribute="centerX" id="OmV-90-Bbu"/>
-                <constraint firstItem="gTK-xb-Hwt" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="44" id="RVj-do-p7s"/>
+                <constraint firstItem="gTK-xb-Hwt" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="38" id="RVj-do-p7s"/>
                 <constraint firstItem="gTK-xb-Hwt" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="XQ5-0p-VX7"/>
-                <constraint firstAttribute="trailing" secondItem="rbw-Ea-yMy" secondAttribute="trailing" constant="44" id="ab9-PH-Jvj"/>
+                <constraint firstAttribute="trailing" secondItem="rbw-Ea-yMy" secondAttribute="trailing" constant="38" id="ab9-PH-Jvj"/>
                 <constraint firstItem="d9B-c6-26i" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="cpC-Rt-dbY"/>
-                <constraint firstItem="HDI-Qp-7mb" firstAttribute="bottom" secondItem="gTK-xb-Hwt" secondAttribute="bottom" constant="20" id="kUB-5t-XFL"/>
+                <constraint firstItem="HDI-Qp-7mb" firstAttribute="bottom" secondItem="gTK-xb-Hwt" secondAttribute="bottom" constant="30" id="kUB-5t-XFL"/>
                 <constraint firstItem="LWH-FH-yNB" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="nY4-Lf-KvJ"/>
                 <constraint firstItem="ntp-gT-rac" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="oKk-wm-c1O"/>
                 <constraint firstItem="HDI-Qp-7mb" firstAttribute="centerX" secondItem="gTK-xb-Hwt" secondAttribute="centerX" id="oo5-yr-PPs"/>
