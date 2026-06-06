@@ -22,6 +22,7 @@ protocol LeaguesViewProtocol: AnyObject {
     func startAnimating()
     func displayFilteredLeagues(_ leagues: [League], isSearching: Bool)
     func showEmptyState(_ isEmpty: Bool, message: String)
+    func showNoInternetAlert()
 }
 
 class LeaguesViewController: UIViewController {
@@ -199,5 +200,16 @@ extension LeaguesViewController: LeaguesViewProtocol {
     func showEmptyState(_ isEmpty: Bool, message: String) {
         emptyLabel.text = message
         emptyLabel.isHidden = !isEmpty
+    }
+    
+    func showNoInternetAlert() {
+        let alert = UIAlertController(title: "No Internet !", message: "Please check your internet connection", preferredStyle: .alert)
+        
+        let okBtn = UIAlertAction(title: "OK", style: .default, handler: nil)
+        
+        alert.addAction(okBtn)
+        
+        self.present(alert, animated: true, completion: nil)
+        
     }
 }

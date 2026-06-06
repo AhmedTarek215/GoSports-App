@@ -8,9 +8,26 @@
 import UIKit
 import CoreData
 
-class LocalService {
+protocol LocalServiceProtocol {
     
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    func fetchLeagues(sportType: SportType?) -> [LeagueEntity]
+    func addLeague(league: League, sportType: SportType) -> Bool
+    func deleteLeague(leagueID: Int) -> Bool
+    func isInDatabase(leagueID: Int) -> Bool
+}
+
+class LocalService : LocalServiceProtocol {
+    
+    let context: NSManagedObjectContext
+    
+    // initializer for dependency injection (testing)
+    init(context: NSManagedObjectContext? = nil) {
+        if let context = context {
+            self.context = context
+        } else {
+            self.context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+        }
+    }
     
     func fetchLeagues(sportType: SportType? = nil) -> [LeagueEntity] {
         // make a fetch request and give the request to the context
@@ -59,19 +76,34 @@ class LocalService {
             
             if league.id == leagueID {
                 
-                leagueDeleted = true
-                
                 context.delete(league)
                 
                 do {
                     try context.save()
+                    leagueDeleted = true
                 } catch {
-                    print("CoreData: Failed to delete league: \(error)")
+                    print("CoreData: Failed to delete league \(league.name ?? "leagueName"): \(error)")
                 }
                 break
             }
         }
         return leagueDeleted
+    }
+    
+    func isInDatabase(leagueID: Int) -> Bool {
+        var leagueFound = false
+        
+        let leagues = fetchLeagues()
+        
+        for league in leagues {
+            
+            if league.id == leagueID {
+                leagueFound = true
+                break
+            }
+        }
+        
+        return leagueFound
     }
     
 }
