@@ -19,6 +19,8 @@
 		094902D52FCB89D0003FCBD6 /* League.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D42FCB89D0003FCBD6 /* League.swift */; };
 		094902D82FCB8A00003FCBD6 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094902D72FCB8A00003FCBD6 /* NetworkService.swift */; };
 		0967F4DD2FD32F1F007CC049 /* LeagueDetailsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */; };
+		0974B5F62FD427C50042B466 /* EmptyStateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0974B5F42FD427C50042B466 /* EmptyStateCell.swift */; };
+		0974B5F72FD427C50042B466 /* EmptyStateCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0974B5F52FD427C50042B466 /* EmptyStateCell.xib */; };
 		09760B512FD222DF00F8A0B7 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09760B502FD222DF00F8A0B7 /* Event.swift */; };
 		09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09779A5B2FCE236B00289244 /* UpcomingEventsCell.swift */; };
 		09779A5E2FCE236B00289244 /* UpcomingEventsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 09779A5C2FCE236B00289244 /* UpcomingEventsCell.xib */; };
@@ -107,6 +109,8 @@
 		094902D42FCB89D0003FCBD6 /* League.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = League.swift; sourceTree = "<group>"; };
 		094902D72FCB8A00003FCBD6 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		0967F4DC2FD32F1F007CC049 /* LeagueDetailsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueDetailsPresenter.swift; sourceTree = "<group>"; };
+		0974B5F42FD427C50042B466 /* EmptyStateCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateCell.swift; sourceTree = "<group>"; };
+		0974B5F52FD427C50042B466 /* EmptyStateCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EmptyStateCell.xib; sourceTree = "<group>"; };
 		09760B502FD222DF00F8A0B7 /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
 		09779A5B2FCE236B00289244 /* UpcomingEventsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingEventsCell.swift; sourceTree = "<group>"; };
 		09779A5C2FCE236B00289244 /* UpcomingEventsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpcomingEventsCell.xib; sourceTree = "<group>"; };
@@ -275,6 +279,7 @@
 		094902DA2FCB8A35003FCBD6 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				0974B5F52FD427C50042B466 /* EmptyStateCell.xib */,
 				097CCD122FCF5D1B00D81102 /* SectionHeaderView.xib */,
 				09779A652FCE241100289244 /* TeamCell.xib */,
 				09779A5C2FCE236B00289244 /* UpcomingEventsCell.xib */,
@@ -306,6 +311,7 @@
 				097952DA2FCE5D0B00F58A3D /* LatestEventsCell.swift */,
 				097CCD0F2FCF22CA00D81102 /* LeagueDetailsViewController.swift */,
 				097CCD112FCF5D1B00D81102 /* SectionHeaderView.swift */,
+				0974B5F42FD427C50042B466 /* EmptyStateCell.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -538,6 +544,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0974B5F72FD427C50042B466 /* EmptyStateCell.xib in Resources */,
 				094902AF2FCB8874003FCBD6 /* LaunchScreen.storyboard in Resources */,
 				098E93422FCCB44D00FC7E5F /* SportsViewCell.xib in Resources */,
 				9F248EEC2FCE9ABE00AC2148 /* LeaguesView.storyboard in Resources */,
@@ -581,6 +588,7 @@
 				094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */,
 				9F5BA0662FD003C100A991EB /* SwipeNavigationController.swift in Sources */,
 				094902AA2FCB8871003FCBD6 /* GoSports.xcdatamodeld in Sources */,
+				0974B5F62FD427C50042B466 /* EmptyStateCell.swift in Sources */,
 				9FE3FCA52FD3A550002E35CC /* LocalService.swift in Sources */,
 				094902D52FCB89D0003FCBD6 /* League.swift in Sources */,
 				09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */,

@@ -125,7 +125,6 @@ extension LeagueDetailsPresenter {
                     print("Upcoming events are stored successfully")
                     
                     self.view.reloadData()
-                    self.view.stopAnimating()
                     
                 } else {
                     self.upcomingEvents = EventResponse(events: [])
@@ -133,7 +132,6 @@ extension LeagueDetailsPresenter {
                     print("No upcomping events")
                     
                     self.view.reloadData()
-                    self.view.stopAnimating()
                 }
             }
         }

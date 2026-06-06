@@ -71,19 +71,34 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        presenter?.setNumberOfItemsInSection(section: section) ?? 0
+        let count = presenter?.setNumberOfItemsInSection(section: section) ?? 0
+        
+        return count == 0 ? 1 : count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let actualCount = presenter?.setNumberOfItemsInSection(section: indexPath.section) ?? 0
+        
+        if actualCount == 0 {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "EmptyStateCell", for: indexPath) as! EmptyStateCell
+            
+            switch indexPath.section {
+            case 0: cell.configureCell(title: "No upcoming events for this week")
+            case 1: cell.configureCell(title: "No teams available")
+            default: cell.configureCell(title: "No latest events for the last week")
+            }
+            
+            return cell
+        }
         
         switch indexPath.section {
         case 0:
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "UpcomingEventsCell", for: indexPath) as! UpcomingEventsCell
             cell.layer.cornerRadius = 12
             
-            //let event = presenter?.upcomingEvents?.events![indexPath.item]
+            let event = presenter?.upcomingEvents?.events![indexPath.item]
             
-            //cell.configureCell(event: event!)
+            cell.configureCell(event: event!)
             
             return cell
         case 1:
@@ -96,7 +111,6 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
             cell.layer.cornerRadius = 12
             
             let event = presenter?.latestEvents?.events![indexPath.item]
-            print(event?.homeTeam as Any)
             
             cell.configureCell(event: event!)
             
@@ -147,9 +161,17 @@ extension LeagueDetailsViewController {
         
         detailsCollectionView.register(UINib(nibName: "LatestEventsCell", bundle: nil), forCellWithReuseIdentifier: "LatestEventsCell")
         
+        detailsCollectionView.register(UINib(nibName: "EmptyStateCell", bundle: nil), forCellWithReuseIdentifier: "EmptyStateCell")
+        
         detailsCollectionView.register(UINib(nibName: "SectionHeaderView", bundle: nil), forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "SectionHeaderView")
         
         let layout = UICollectionViewCompositionalLayout { index, environment in
+            
+            let actualCount = self.presenter?.setNumberOfItemsInSection(section: index) ?? 0
+            if actualCount == 0 {
+                return self.setupEmptyStateSection()
+            }
+            
             switch index {
             case 0:
                 return self.setupUpcomingEventsSection()
@@ -233,6 +255,28 @@ extension LeagueDetailsViewController {
         
         section.boundarySupplementaryItems = [sectionHeader]
         
+        
+        return section
+    }
+    
+    func setupEmptyStateSection() -> NSCollectionLayoutSection {
+        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .fractionalHeight(1))
+        let item = NSCollectionLayoutItem(layoutSize: itemSize)
+        
+        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(100))
+        let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
+        
+        let section = NSCollectionLayoutSection(group: group)
+        section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 20, trailing: 16)
+        
+        let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(46))
+        let sectionHeader = NSCollectionLayoutBoundarySupplementaryItem(
+            layoutSize: headerSize,
+            elementKind: UICollectionView.elementKindSectionHeader,
+            alignment: .top
+        )
+        
+        section.boundarySupplementaryItems = [sectionHeader]
         
         return section
     }
