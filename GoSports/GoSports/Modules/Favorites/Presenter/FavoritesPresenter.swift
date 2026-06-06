@@ -32,10 +32,6 @@ class FavoritesPresenter {
     }
     
     func fetchLeaguesForEachSection() {
-        footballLeagues = localService.fetchLeagues(sportType: .football)
-        basketballLeagues = localService.fetchLeagues(sportType: .basketball)
-        cricketLeagues = localService.fetchLeagues(sportType: .cricket)
-        tennisLeagues = localService.fetchLeagues(sportType: .tennis)
         
 //        let added = localService.addLeague(league: League(leagueId: 3, leagueName: "My basketball League", leagueLogo: "basketball"), sportType: .basketball)
 //        let added2 = localService.addLeague(league: League(leagueId: 4, leagueName: "My cricket League", leagueLogo: "cricket"), sportType: .cricket)
@@ -44,6 +40,13 @@ class FavoritesPresenter {
 //        let deleted = localService.deleteLeague(leagueID: 5)
 //        if deleted { print("Item 6 deleted")}
 //        else { print("error")}
+        
+        footballLeagues = localService.fetchLeagues(sportType: .football)
+        basketballLeagues = localService.fetchLeagues(sportType: .basketball)
+        cricketLeagues = localService.fetchLeagues(sportType: .cricket)
+        tennisLeagues = localService.fetchLeagues(sportType: .tennis)
+        
+        
         view?.reloadLeaguesTableView()
         
     }

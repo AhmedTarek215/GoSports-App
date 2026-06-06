@@ -31,8 +31,12 @@ class FavoritesViewController: UIViewController {
         presenter = FavoritesPresenter(localService: LocalService())
         presenter?.setView(view: self)
         // fetch leagues
-        presenter?.fetchLeaguesForEachSection()
+//        presenter?.fetchLeaguesForEachSection()
 
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        presenter?.fetchLeaguesForEachSection()
     }
     
     override func viewWillAppear(_ animated: Bool) {
