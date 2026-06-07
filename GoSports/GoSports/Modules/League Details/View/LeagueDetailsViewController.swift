@@ -157,8 +157,9 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let count = presenter?.setNumberOfItemsInSection(section: indexPath.section) else { return }
         
-        if indexPath.section == 1 {
+        if indexPath.section == 1 && count > 0{
             presenter?.didSelectItem(at: indexPath.item)
         }
         
