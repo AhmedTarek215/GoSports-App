@@ -13,7 +13,10 @@ protocol LeagueDetailsViewProtocol: AnyObject {
     func stopAnimating()
     func setFavoriteState(isFavorite: Bool)
     func showRemoveFavoriteAlert(onRemoveTapped: @escaping () -> Void)
+    func showComingSoonAlert()
+    func showNoInternetAlert()
     func reloadData()
+    func navigateToTeamDetails(sportType: SportType?, team: Team?, league: League?)
 }
 
 class LeagueDetailsViewController: UIViewController {
@@ -105,6 +108,21 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "TeamCell", for: indexPath) as! TeamCell
             cell.layer.cornerRadius = 12
             
+            var teamName : String?
+            var teamImg : String?
+            
+            if presenter?.sportType == .tennis {
+                teamName = presenter?.tennisPlayers?[indexPath.item].player_name ?? "N/A"
+                teamImg = presenter?.tennisPlayers?[indexPath.item].player_logo
+                
+                cell.configureCell(teamName: teamName, teamImg: teamImg, sportType: .tennis)
+            } else {
+                teamName = presenter?.teams?[indexPath.item].team_name ?? "N/A"
+                teamImg = presenter?.teams?[indexPath.item].team_logo
+                
+                cell.configureCell(teamName: teamName, teamImg: teamImg, sportType: presenter?.sportType)
+            }
+            
             return cell
         default:
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "LatestEventsCell", for: indexPath) as! LatestEventsCell
@@ -140,12 +158,8 @@ extension LeagueDetailsViewController : UICollectionViewDelegate, UICollectionVi
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         
-        if indexPath.section == 1 { // team section
-            let storybaord = UIStoryboard(name: "TeamDetailsView", bundle: nil)
-            
-            let teamDetailsVC = storybaord.instantiateViewController(withIdentifier: "TeamDetailsViewController")
-            
-            navigationController?.pushViewController(teamDetailsVC, animated: true)
+        if indexPath.section == 1 {
+            presenter?.didSelectItem(at: indexPath.item)
         }
         
     }
@@ -214,9 +228,9 @@ extension LeagueDetailsViewController {
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .fractionalHeight(1))
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
         
-        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(0.23), heightDimension: .absolute(110))
+        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(0.31), heightDimension: .absolute(110))
         let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
-        group.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 18)
+        group.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 14)
         
         let section = NSCollectionLayoutSection(group: group)
         section.orthogonalScrollingBehavior = .continuous
@@ -327,10 +341,32 @@ extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
         self.present(alert, animated: true, completion: nil)
     }
     
+    func showComingSoonAlert() {
+        let alert = UIAlertController(title: "Coming soon", message: "This feature is not available for this sport at the right time", preferredStyle: .alert)
+        
+        let okBtn = UIAlertAction(title: "OK", style: .default, handler: nil)
+        
+
+        alert.addAction(okBtn)
+        
+        self.present(alert, animated: true, completion: nil)
+    }
+    
     func reloadData() {
         DispatchQueue.main.async {
             self.detailsCollectionView.reloadData()
         }
+    }
+    
+    func showNoInternetAlert() {
+        let alert = UIAlertController(title: "No Internet !", message: "Please check your internet connection", preferredStyle: .alert)
+        
+        let okBtn = UIAlertAction(title: "OK", style: .default, handler: nil)
+        
+        alert.addAction(okBtn)
+        
+        self.present(alert, animated: true, completion: nil)
+        
     }
     
     func setTopViewDetails(){
@@ -339,5 +375,9 @@ extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
         self.leagueLabel.text = presenter?.league?.leagueName
         
         self.leagueLogo.kf.setImage(with: url)
+    }
+    
+    func navigateToTeamDetails(sportType: SportType?, team: Team?, league: League?) {
+        
     }
 }

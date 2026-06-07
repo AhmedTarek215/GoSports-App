@@ -21,12 +21,26 @@ class TeamCell: UICollectionViewCell {
     }
     
     func decorateCell() {
-        teamLogoView.layer.cornerRadius = 12
+        teamLogoView.layer.cornerRadius = 16
         teamLogoView.layer.masksToBounds = true
+        
+        teamLogo.layer.cornerRadius = 4
+        teamLogo.layer.masksToBounds = true
     }
     
-    func configureCell() {
-        // This method will take the model object and through it's properties it will configure the cell
+    func configureCell(teamName: String?, teamImg: String?, sportType: SportType?) {
+        var placeholderImg : String
+        
+        if sportType == .tennis {
+            placeholderImg = "https://media.istockphoto.com/id/1142192548/vector/man-avatar-profile-male-face-silhouette-or-icon-isolated-on-white-background-vector.jpg?s=1024x1024&w=is&k=20&c=ISYAkNv_k8SCN_pHkYWqlWdGSbirhx_yCigo7QC8NAw="
+        } else {
+            placeholderImg = "https://media.istockphoto.com/id/2203190566/vector/professional-football-academy-badge-with-shield-and-laurel-design.jpg?s=1024x1024&w=is&k=20&c=qzIJJpBSRw15b4v2gWl7fRjya29UMysMpY4xcXLfAKw="
+        }
+        
+        let url = URL(string: teamImg ?? placeholderImg)
+        
+        teamLabel.text = teamName
+        teamLogo.kf.setImage(with: url)
     }
 
 }
