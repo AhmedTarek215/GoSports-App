@@ -35,9 +35,9 @@ class TeamHeaderCell: UITableViewCell {
         
     }
     
-    func configure(with team: Team, coach: Coach, leagueName: String) {
+    func configure(with team: Team, coachName: String, leagueName: String) {
         teamNameLabel.text = team.team_name
-        coachLabel.text = "Coach: \(coach.coach_name ?? "No Name")"
+        coachLabel.text = "Coach: \(coachName)"
         leagueLabel.text = leagueName.uppercased()
         teamLogoImageView.image = UIImage(systemName: "sportscourt.fill")
         teamLogoImageView.tintColor = .systemBlue

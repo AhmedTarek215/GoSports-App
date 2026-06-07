@@ -8,7 +8,8 @@
 import UIKit
 
 protocol TeamDetailsViewProtocol: AnyObject {
-    
+    func reloadTableView()
+    func checkEmptyPlayers()
 }
 
 class TeamDetailsViewController: UIViewController {
@@ -16,10 +17,14 @@ class TeamDetailsViewController: UIViewController {
     @IBOutlet weak var noPlayersLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
     
+    var presenter: TeamDetailsPresenter?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // fetch players and team with team id
+        // fetch players and coach
+        presenter?.fetchPlayersAndCoach()
+        
         // get leage name from previous screen
         // set title to team name : title = team?.name ?? "Team Details"
         // handle empty players array
@@ -61,19 +66,19 @@ class TeamDetailsViewController: UIViewController {
 extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        
-        
         switch indexPath.section {
         case 0:
             let cell = tableView.dequeueReusableCell(withIdentifier: "TeamHeaderCell") as! TeamHeaderCell
-            
-            cell.configure(with: Team(team_key: 1, team_name: "Youssef's Team", team_logo: "football"), coach: Coach(coach_name: "Youssef"), leagueName: "My League")
+            let team: Team = (presenter?.getTeam())!
+            let coachName: String = presenter?.getCoachName() ?? "No Coach"
+            let leagueName: String = presenter?.getLeagueName() ?? "No League"
+            cell.configure(with: team, coachName: coachName, leagueName: leagueName)
             
             return cell
         default:
             let cell = tableView.dequeueReusableCell(withIdentifier: "PlayerRowCell") as! PlayerRowCell
             
-            let player = FootballPlayer(player_name: "youssef", player_number: "8", player_type: "CMD",player_image: "football")
+            let player = presenter?.getPlayer(at: indexPath.row) ?? FootballPlayer()
             
             cell.configure(with: player)
             
@@ -93,7 +98,7 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
         case 0:
             1
         default:
-            5
+            presenter?.numberOfPlayers() ?? 0
         }
     }
     
@@ -117,5 +122,17 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
 }
 
 extension TeamDetailsViewController: TeamDetailsViewProtocol {
+    func checkEmptyPlayers() {
+        let numberOfPlayers = presenter?.numberOfPlayers() ?? 0
+        if numberOfPlayers == 0 {
+            noPlayersLabel.isHidden = false
+        } else {
+            noPlayersLabel.isHidden = true
+        }
+    }
+    
+    func reloadTableView() {
+        tableView.reloadData()
+    }
     
 }
