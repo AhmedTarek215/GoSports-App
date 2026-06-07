@@ -9,30 +9,32 @@ import UIKit
 
 class TeamDetailsViewController: UIViewController {
     
-    var team: Team?
-    private var players: [Player] = []
-    
     @IBOutlet weak var noPlayersLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        loadData()
+        // fetch players and team with team id
+        // get leage name from previous screen
+        // set title to team name : title = team?.name ?? "Team Details"
+        // handle empty players array
+        /**
+         if players.isEmpty {
+             noPlayersLabel.text = "No Players Available"
+         } else {
+             noPlayersLabel.isHidden = true
+         }
+         */
+        
         setupUI()
         setupTableView()
         
-        if players.isEmpty {
-            noPlayersLabel.text = "No Players Available"
-        } else {
-            noPlayersLabel.isHidden = true
-        }
+        
     }
     
     private func setupUI() {
         view.backgroundColor = .systemGray6
-        title = team?.name ?? "Team Details"
-        
         navigationItem.hidesBackButton = true
     }
     
@@ -47,38 +49,6 @@ class TeamDetailsViewController: UIViewController {
         
         let playerRowNib = UINib(nibName: "PlayerRowCell", bundle: nil)
         tableView.register(playerRowNib, forCellReuseIdentifier: "PlayerRowCell")
-        
-        
-    }
-    
-    private func loadData() {
-        // Sample team data
-        team = Team(
-            id: 1,
-            name: "Manchester City",
-            logo: "sportscourt.fill",
-            coach: "Pep Guardiola",
-            league: "PREMIER LEAGUE",
-            country: "ENGLAND"
-        )
-        
-        // Sample players data
-        players = [
-            Player(id: "1", name: "Marcus Bettinelli", number: "13", position: "Goalkeepers", imageUrl: nil),
-            Player(id: "2", name: "Gianluigi Donnarumma", number: "25", position: "Goalkeepers", imageUrl: nil),
-            Player(id: "3", name: "James Trafford", number: "1", position: "Goalkeepers", imageUrl: nil),
-            Player(id: "4", name: "Kyle Walker", number: "2", position: "Defenders", imageUrl: nil),
-            Player(id: "5", name: "John Stones", number: "5", position: "Defenders", imageUrl: nil),
-            Player(id: "6", name: "Ruben Dias", number: "3", position: "Defenders", imageUrl: nil),
-            Player(id: "7", name: "Kevin De Bruyne", number: "17", position: "Midfielders", imageUrl: nil),
-            Player(id: "8", name: "Ilkay Gundogan", number: "8", position: "Midfielders", imageUrl: nil),
-            Player(id: "9", name: "Bernardo Silva", number: "20", position: "Midfielders", imageUrl: nil),
-            Player(id: "10", name: "Erling Haaland", number: "9", position: "Forwards", imageUrl: nil),
-            Player(id: "11", name: "Jack Grealish", number: "10", position: "Forwards", imageUrl: nil),
-            Player(id: "12", name: "Phil Foden", number: "47", position: "Forwards", imageUrl: nil)
-        ]
-        
-        tableView.reloadData()
     }
     
 }
@@ -90,18 +60,19 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
         case 0:
             let cell = tableView.dequeueReusableCell(withIdentifier: "TeamHeaderCell") as! TeamHeaderCell
             
-            cell.configure(with: team ?? Team(id: 12345, name: "No Name", logo: "sportscourt.fill", coach: "No Coach", league: "No League", country: "No Country"))
+            cell.configure(with: Team(team_key: "1", team_name: "Youssef's Team", team_logo: "football"), coach: Coach(coach_name: "Youssef"), leagueName: "My League")
             
             return cell
         default:
             let cell = tableView.dequeueReusableCell(withIdentifier: "PlayerRowCell") as! PlayerRowCell
             
-            let player = players[indexPath.row]
+            let player = FootballPlayer(player_name: "youssef", player_number: "8", player_type: "CMD",player_image: "football")
             
             cell.configure(with: player)
             
             return cell
         }
+        
         
     }
     
@@ -115,7 +86,7 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
         case 0:
             1
         default:
-            players.count
+            5
         }
     }
     
