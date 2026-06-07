@@ -44,6 +44,8 @@
 		098E933E2FCCB41400FC7E5F /* SportsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */; };
 		098E93412FCCB44D00FC7E5F /* SportsViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */; };
 		098E93422FCCB44D00FC7E5F /* SportsViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 098E93402FCCB44D00FC7E5F /* SportsViewCell.xib */; };
+		9F1336EE2FD55B9C009EB32E /* MockLocalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1336ED2FD55B96009EB32E /* MockLocalService.swift */; };
+		9F1336F02FD55BD0009EB32E /* FavoritePresenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1336EF2FD55BC8009EB32E /* FavoritePresenterTests.swift */; };
 		9F20FFF92FD4078B005E43F4 /* FavoritesPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F20FFF82FD40781005E43F4 /* FavoritesPresenter.swift */; };
 		9F20FFFB2FD42D9E005E43F4 /* SnackbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F20FFFA2FD42D9E005E43F4 /* SnackbarView.swift */; };
 		9F248EEC2FCE9ABE00AC2148 /* LeaguesView.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F248EEB2FCE9ABE00AC2148 /* LeaguesView.storyboard */; };
@@ -140,6 +142,8 @@
 		098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsPresenter.swift; sourceTree = "<group>"; };
 		098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsViewCell.swift; sourceTree = "<group>"; };
 		098E93402FCCB44D00FC7E5F /* SportsViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SportsViewCell.xib; sourceTree = "<group>"; };
+		9F1336ED2FD55B96009EB32E /* MockLocalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockLocalService.swift; sourceTree = "<group>"; };
+		9F1336EF2FD55BC8009EB32E /* FavoritePresenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritePresenterTests.swift; sourceTree = "<group>"; };
 		9F20FFF82FD40781005E43F4 /* FavoritesPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesPresenter.swift; sourceTree = "<group>"; };
 		9F20FFFA2FD42D9E005E43F4 /* SnackbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnackbarView.swift; sourceTree = "<group>"; };
 		9F248EEB2FCE9ABE00AC2148 /* LeaguesView.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LeaguesView.storyboard; sourceTree = "<group>"; };
@@ -234,6 +238,7 @@
 			isa = PBXGroup;
 			children = (
 				097E9F662FD4AB2F0010EA32 /* Mocks */,
+				9F1336EF2FD55BC8009EB32E /* FavoritePresenterTests.swift */,
 				9FC0827F2FD3BF7500D9CE5B /* LocalServiceTests.swift */,
 				9FC0827D2FD3BF6100D9CE5B /* CoreDataTestHelper.swift */,
 				094902B92FCB8875003FCBD6 /* GoSportsTests.swift */,
@@ -348,6 +353,7 @@
 		097E9F662FD4AB2F0010EA32 /* Mocks */ = {
 			isa = PBXGroup;
 			children = (
+				9F1336ED2FD55B96009EB32E /* MockLocalService.swift */,
 				097E9F672FD4B0E40010EA32 /* TestMock.swift */,
 				097E9F692FD4B0FA0010EA32 /* MockNetwokService.swift */,
 			);
@@ -672,6 +678,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9F1336F02FD55BD0009EB32E /* FavoritePresenterTests.swift in Sources */,
 				9FC0827E2FD3BF6100D9CE5B /* CoreDataTestHelper.swift in Sources */,
 				0905A2A22FD4BA9800D191E9 /* SportsPresenterTests.swift in Sources */,
 				9FC082802FD3BF7500D9CE5B /* LocalServiceTests.swift in Sources */,
@@ -679,6 +686,7 @@
 				094902BA2FCB8875003FCBD6 /* GoSportsTests.swift in Sources */,
 				097E9F6A2FD4B0FA0010EA32 /* MockNetwokService.swift in Sources */,
 				097E9F682FD4B0E40010EA32 /* TestMock.swift in Sources */,
+				9F1336EE2FD55B9C009EB32E /* MockLocalService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

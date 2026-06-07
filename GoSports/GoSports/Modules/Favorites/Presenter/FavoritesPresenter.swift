@@ -14,10 +14,10 @@ class FavoritesPresenter {
     private weak var view: FavoritesViewProtocol?
     private let localService: LocalServiceProtocol
     
-    private var footballLeagues: [LeagueEntity] = []
-    private var basketballLeagues: [LeagueEntity] = []
-    private var cricketLeagues: [LeagueEntity] = []
-    private var tennisLeagues: [LeagueEntity] = []
+     var footballLeagues: [LeagueEntity] = []
+     var basketballLeagues: [LeagueEntity] = []
+     var cricketLeagues: [LeagueEntity] = []
+     var tennisLeagues: [LeagueEntity] = []
     
     // MARK: - Initialization
     init(localService: LocalServiceProtocol) {
