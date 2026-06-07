@@ -13,7 +13,7 @@ struct TeamResponse : Decodable {
 }
 
 struct Team : Decodable{
-    let team_key : String?
+    let team_key : Int?
     let team_name : String?
     let team_logo : String?
 }
