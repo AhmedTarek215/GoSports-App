@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol TeamDetailsViewProtocol: AnyObject {
+    
+}
+
 class TeamDetailsViewController: UIViewController {
     
     @IBOutlet weak var noPlayersLabel: UILabel!
@@ -56,6 +60,9 @@ class TeamDetailsViewController: UIViewController {
 
 extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        
+        
         switch indexPath.section {
         case 0:
             let cell = tableView.dequeueReusableCell(withIdentifier: "TeamHeaderCell") as! TeamHeaderCell
@@ -106,5 +113,9 @@ extension TeamDetailsViewController: UITableViewDelegate, UITableViewDataSource 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         indexPath.section == 0 ? 308 : 96
     }
+    
+}
+
+extension TeamDetailsViewController: TeamDetailsViewProtocol {
     
 }
