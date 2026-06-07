@@ -106,6 +106,19 @@ class FavoritesPresenter {
         }
     }
     
+    func willSelectRow(indexPath: IndexPath) -> IndexPath? {
+        switch indexPath.section {
+        case 0:
+            footballLeagues.isEmpty ? nil : indexPath
+        case 1:
+            basketballLeagues.isEmpty ? nil : indexPath
+        case 2:
+            cricketLeagues.isEmpty ? nil : indexPath
+        default:
+            tennisLeagues.isEmpty ? nil : indexPath
+        }
+    }
+    
     
     
     // MARK: - Private Methods
