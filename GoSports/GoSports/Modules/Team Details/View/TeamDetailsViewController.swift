@@ -42,6 +42,10 @@ class TeamDetailsViewController: UIViewController {
         
     }
     
+    func configure(with presenter: TeamDetailsPresenter) {
+        self.presenter = presenter
+    }
+    
     private func setupUI() {
         view.backgroundColor = .systemGray6
         navigationItem.hidesBackButton = true

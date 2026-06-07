@@ -15,7 +15,7 @@ class TeamDetailsPresenter {
     private weak var view: TeamDetailsViewProtocol?
     private var networkService: NetworkServiceProtocol
     
-    init(team: Team, league: League, players: [FootballPlayer], view: TeamDetailsViewController? = nil, networkService: NetworkServiceProtocol) {
+    init(team: Team, league: League, view: TeamDetailsViewController? = nil, networkService: NetworkServiceProtocol) {
         self.team = team
         self.league = league
         self.view = view
@@ -25,8 +25,7 @@ class TeamDetailsPresenter {
     // MARK: - Public Methods
     
     func fetchPlayersAndCoach() {
-        // team.team_key!
-        networkService.fetchFootballPlayers(teamId: String(96)) { [weak self] response, error in
+        networkService.fetchFootballPlayers(teamId: String(team.team_key!)) { [weak self] response, error in
             
             guard let self = self else {return}
             

@@ -39,7 +39,7 @@ class TeamHeaderCell: UITableViewCell {
         teamNameLabel.text = team.team_name
         coachLabel.text = "Coach: \(coachName)"
         leagueLabel.text = leagueName.uppercased()
-        teamLogoImageView.image = UIImage(systemName: "sportscourt.fill")
+        teamLogoImageView.kf.setImage(with: URL(string: team.team_logo!),placeholder: UIImage(named: "Football"))
         teamLogoImageView.tintColor = .systemBlue
     }
 
