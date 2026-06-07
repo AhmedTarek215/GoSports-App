@@ -378,6 +378,14 @@ extension LeagueDetailsViewController : LeagueDetailsViewProtocol {
     }
     
     func navigateToTeamDetails(sportType: SportType?, team: Team?, league: League?) {
+        let storybaord = UIStoryboard(name: "TeamDetailsView", bundle: nil)
         
+        let teamDetailsVC = storybaord.instantiateViewController(withIdentifier: "TeamDetailsViewController") as! TeamDetailsViewController
+        
+        let presenter = TeamDetailsPresenter(team: team!, league: league!, view: teamDetailsVC, networkService: NetworkService())
+        
+        teamDetailsVC.configure(with: presenter)
+        
+        navigationController?.pushViewController(teamDetailsVC, animated: true)
     }
 }
