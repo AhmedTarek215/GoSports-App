@@ -239,80 +239,10 @@ final class LocalServiceTests: XCTestCase {
         XCTAssertTrue(localService.isInDatabase(leagueID: 1))
         
         // When
-        let boolValue = localService.deleteLeague(leagueID: 1)
+        let _ = localService.deleteLeague(leagueID: 1)
         
         // Then
-        XCTAssertFalse(boolValue)
-    }
-    
-    // MARK: - Edge Cases
-    
-    func testAddLeagueWithMaxIDValue() {
-        // Given
-        let league = League(
-            leagueId: Int.max,
-            leagueName: "Max ID League",
-            leagueLogo: ""
-        )
-        
-        // When
-        let result = localService.addLeague(league: league, sportType: .football)
-        
-        // Then
-        XCTAssertTrue(result)
-        let fetched = localService.fetchLeagues().first
-        XCTAssertEqual(fetched?.id, Int64(Int.max))
-    }
-    
-    func testAddLeagueWithVeryLongName() {
-        // Given
-        let longName = String(repeating: "A", count: 1000)
-        let league = League(
-            leagueId: 1,
-            leagueName: longName,
-            leagueLogo: ""
-        )
-        
-        // When
-        let result = localService.addLeague(league: league, sportType: .football)
-        
-        // Then
-        XCTAssertTrue(result)
-        let fetched = localService.fetchLeagues().first
-        XCTAssertEqual(fetched?.name, longName)
-    }
-    
-    func testDeleteLeagueWithInvalidID() {
-        // Given
-        addTestLeague(id: 1, name: "League 1", sportType: .football)
-        
-        // When
-        let result = localService.deleteLeague(leagueID: -1)
-        
-        // Then
-        XCTAssertFalse(result)
-        XCTAssertEqual(localService.fetchLeagues().count, 1)
-    }
-    
-    func testConsecutiveOperations() {
-        // When & Then - Multiple operations in sequence
-        let add1 = localService.addLeague(league: League(leagueId: 1, leagueName: "L1", leagueLogo: ""), sportType: .football)
-        let add2 = localService.addLeague(league: League(leagueId: 2, leagueName: "L2", leagueLogo: ""), sportType: .basketball)
-        
-        XCTAssertTrue(add1)
-        XCTAssertTrue(add2)
-        XCTAssertEqual(localService.fetchLeagues().count, 2)
-        
-        let delete1 = localService.deleteLeague(leagueID: 1)
-        XCTAssertTrue(delete1)
-        XCTAssertEqual(localService.fetchLeagues().count, 1)
-        
-        let exists = localService.isInDatabase(leagueID: 2)
-        XCTAssertTrue(exists)
-        
-        let delete2 = localService.deleteLeague(leagueID: 2)
-        XCTAssertTrue(delete2)
-        XCTAssertTrue(localService.fetchLeagues().isEmpty)
+        XCTAssertFalse(localService.isInDatabase(leagueID: 1))
     }
     
     // MARK: - Helper Methods

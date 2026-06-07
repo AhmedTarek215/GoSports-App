@@ -33,16 +33,4 @@ class CoreDataTestHelper {
         context.persistentStoreCoordinator = coordinator
         return context
     }
-    
-    // Alternative: Use existing persistent container
-    static func createInMemoryContainer() -> NSPersistentContainer {
-        let container = NSPersistentContainer(name: "YourDataModelName")
-        container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
-        container.loadPersistentStores { _, error in
-            if let error = error {
-                fatalError("Failed to load in-memory store: \(error)")
-            }
-        }
-        return container
-    }
 }
