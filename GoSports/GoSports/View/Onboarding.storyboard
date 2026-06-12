@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="mck-5p-5LR">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="zVq-t7-WUU">
+            <objects>
+                <navigationController id="mck-5p-5LR" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="y8b-eT-Qvz">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="h34-16-iNz" kind="relationship" relationship="rootViewController" id="vmR-Ay-YAK"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="GqY-a3-ZPy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1384" y="-28"/>
+        </scene>
+        <!--Onboarding Page View Controller-->
+        <scene sceneID="UqP-lP-7YV">
+            <objects>
+                <pageViewController autoresizesArchivedViewToFullSize="NO" transitionStyle="scroll" navigationOrientation="horizontal" spineLocation="none" id="h34-16-iNz" customClass="OnboardingPageViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="63l-qB-K6N"/>
+                </pageViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NWW-p5-63H" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-505" y="-28"/>
+        </scene>
+        <!--First Onboarding View Controller-->
+        <scene sceneID="7ou-qL-d9d">
+            <objects>
+                <viewController storyboardIdentifier="FirstOnboardingViewController" id="NCg-bb-niw" customClass="FirstOnboardingViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="QYp-Ar-QRv">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Soccer player in motion" translatesAutoresizingMaskIntoConstraints="NO" id="pMA-l8-wof">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="468"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UqU-4F-mtT">
+                                <rect key="frame" x="0.0" y="399" width="393" height="453"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="83r-H6-AsZ">
+                                        <rect key="frame" x="16" y="40" width="361" height="62.666666666666657"/>
+                                        <attributedString key="attributedText">
+                                            <fragment content="Welocme to  Go">
+                                                <attributes>
+                                                    <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                    <font key="NSFont" size="28" name="Arial-BoldMT"/>
+                                                    <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                </attributes>
+                                            </fragment>
+                                            <fragment content="Sports">
+                                                <attributes>
+                                                    <color key="NSColor" red="0.96148329970000002" green="0.55195437356105237" blue="0.47968456306594404" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <font key="NSFont" size="28" name="Arial-BoldMT"/>
+                                                    <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                </attributes>
+                                            </fragment>
+                                        </attributedString>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aoW-h3-zoy">
+                                        <rect key="frame" x="16" y="122.66666666666664" width="361" height="40.666666666666671"/>
+                                        <string key="text">Follow your favorite leagues and
+teams with real-time updates.</string>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" systemColor="systemGray2Color"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Z6E-3E-ZcH">
+                                        <rect key="frame" x="24" y="345" width="345" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Rza-Ct-7bR"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled">
+                                            <attributedString key="attributedTitle">
+                                                <fragment content="Next">
+                                                    <attributes>
+                                                        <font key="NSFont" size="19" name="ArialMT"/>
+                                                        <font key="NSOriginalFont" size="18" name="ArialMT"/>
+                                                    </attributes>
+                                                </fragment>
+                                            </attributedString>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="nextPressed:" destination="NCg-bb-niw" eventType="touchUpInside" id="JPq-c3-IVs"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="aoW-h3-zoy" firstAttribute="top" secondItem="83r-H6-AsZ" secondAttribute="bottom" constant="20" id="0Q2-0l-RGi"/>
+                                    <constraint firstItem="83r-H6-AsZ" firstAttribute="top" secondItem="UqU-4F-mtT" secondAttribute="top" constant="40" id="GHU-P8-zEF"/>
+                                    <constraint firstAttribute="trailing" secondItem="Z6E-3E-ZcH" secondAttribute="trailing" constant="24" id="HIP-ek-45U"/>
+                                    <constraint firstAttribute="trailing" secondItem="aoW-h3-zoy" secondAttribute="trailing" constant="16" id="OUZ-6O-OlQ"/>
+                                    <constraint firstItem="Z6E-3E-ZcH" firstAttribute="leading" secondItem="UqU-4F-mtT" secondAttribute="leading" constant="24" id="PgI-VY-AVw"/>
+                                    <constraint firstAttribute="bottom" secondItem="Z6E-3E-ZcH" secondAttribute="bottom" constant="56" id="Wus-UK-j4Z"/>
+                                    <constraint firstAttribute="trailing" secondItem="83r-H6-AsZ" secondAttribute="trailing" constant="16" id="YPT-QV-CVC"/>
+                                    <constraint firstItem="83r-H6-AsZ" firstAttribute="leading" secondItem="UqU-4F-mtT" secondAttribute="leading" constant="16" id="i6b-MJ-fsA"/>
+                                    <constraint firstItem="aoW-h3-zoy" firstAttribute="leading" secondItem="UqU-4F-mtT" secondAttribute="leading" constant="16" id="wzJ-qo-oLN"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5nO-3R-hsN">
+                                <rect key="frame" x="323.66666666666669" y="56" width="55.333333333333314" height="32"/>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="Skip">
+                                            <attributes>
+                                                <color key="NSColor" red="0.98696999598031088" green="0.98696999598031088" blue="0.98696999598031088" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <font key="NSFont" size="16" name="ArialMT"/>
+                                                <font key="NSOriginalFont" size="13" name="AlBayan"/>
+                                                <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="skipPressed:" destination="NCg-bb-niw" eventType="touchUpInside" id="Sok-Oa-7oC"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="9Nl-8K-ac2"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="UqU-4F-mtT" firstAttribute="top" secondItem="9Nl-8K-ac2" secondAttribute="top" constant="340" id="6FZ-FF-oqu"/>
+                            <constraint firstItem="9Nl-8K-ac2" firstAttribute="trailing" secondItem="5nO-3R-hsN" secondAttribute="trailing" constant="14" id="AWN-Oi-8gf"/>
+                            <constraint firstAttribute="bottom" secondItem="UqU-4F-mtT" secondAttribute="bottom" id="F4H-EM-Hdi"/>
+                            <constraint firstItem="pMA-l8-wof" firstAttribute="top" secondItem="QYp-Ar-QRv" secondAttribute="top" id="OoH-KN-frv"/>
+                            <constraint firstItem="9Nl-8K-ac2" firstAttribute="bottom" secondItem="pMA-l8-wof" secondAttribute="bottom" constant="350" id="XCk-da-MuX"/>
+                            <constraint firstItem="9Nl-8K-ac2" firstAttribute="trailing" secondItem="pMA-l8-wof" secondAttribute="trailing" id="de3-Va-DeI"/>
+                            <constraint firstItem="9Nl-8K-ac2" firstAttribute="trailing" secondItem="UqU-4F-mtT" secondAttribute="trailing" id="gKh-bw-BDd"/>
+                            <constraint firstItem="UqU-4F-mtT" firstAttribute="leading" secondItem="9Nl-8K-ac2" secondAttribute="leading" id="jGx-zL-7VG"/>
+                            <constraint firstItem="5nO-3R-hsN" firstAttribute="top" secondItem="QYp-Ar-QRv" secondAttribute="top" constant="56" id="oy5-77-Vwv"/>
+                            <constraint firstItem="pMA-l8-wof" firstAttribute="leading" secondItem="9Nl-8K-ac2" secondAttribute="leading" id="xEX-4F-Nqd"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="backgroundImage" destination="pMA-l8-wof" id="POy-GR-Q8U"/>
+                        <outlet property="descriptionLabel" destination="aoW-h3-zoy" id="i8q-1M-4rB"/>
+                        <outlet property="frontView" destination="UqU-4F-mtT" id="Urc-0v-s12"/>
+                        <outlet property="titleLabel" destination="83r-H6-AsZ" id="Vdo-Zp-ZXe"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="oo1-M8-PA8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="348.85496183206106" y="-28.169014084507044"/>
+        </scene>
+        <!--Second Onboarding View Controller-->
+        <scene sceneID="6uA-MM-qGd">
+            <objects>
+                <viewController storyboardIdentifier="SecondOnboardingViewController" id="C5E-tQ-3Wv" customClass="SecondOnboardingViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8Ax-en-ODY">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="PqF-do-7Mf"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ufr-nC-WFg" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1074" y="-28"/>
+        </scene>
+        <!--Third Onboarding View Controller-->
+        <scene sceneID="xgY-do-Irx">
+            <objects>
+                <viewController storyboardIdentifier="ThirdOnboardingViewController" id="RmB-DU-y0y" customClass="ThirdOnboardingViewController" customModule="GoSports" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Cdh-Ld-hXV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="k4r-0N-XJo"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vS9-Wp-FjI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1801" y="-28"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Soccer player in motion" width="390" height="487"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray2Color">
+            <color red="0.68235294120000001" green="0.68235294120000001" blue="0.69803921570000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

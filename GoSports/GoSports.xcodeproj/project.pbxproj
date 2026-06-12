@@ -44,6 +44,11 @@
 		098E933E2FCCB41400FC7E5F /* SportsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */; };
 		098E93412FCCB44D00FC7E5F /* SportsViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */; };
 		098E93422FCCB44D00FC7E5F /* SportsViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 098E93402FCCB44D00FC7E5F /* SportsViewCell.xib */; };
+		0994F45F2FDC719C00B12783 /* Onboarding.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0994F45E2FDC719C00B12783 /* Onboarding.storyboard */; };
+		0994F4612FDC75E500B12783 /* OnboardingPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0994F4602FDC75E500B12783 /* OnboardingPageViewController.swift */; };
+		0994F4632FDC783000B12783 /* FirstOnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0994F4622FDC783000B12783 /* FirstOnboardingViewController.swift */; };
+		0994F4652FDC786300B12783 /* SecondOnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0994F4642FDC786300B12783 /* SecondOnboardingViewController.swift */; };
+		0994F4672FDC789400B12783 /* ThirdOnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0994F4662FDC789400B12783 /* ThirdOnboardingViewController.swift */; };
 		9F1336EE2FD55B9C009EB32E /* MockLocalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1336ED2FD55B96009EB32E /* MockLocalService.swift */; };
 		9F1336F02FD55BD0009EB32E /* FavoritePresenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1336EF2FD55BC8009EB32E /* FavoritePresenterTests.swift */; };
 		9F20FFF92FD4078B005E43F4 /* FavoritesPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F20FFF82FD40781005E43F4 /* FavoritesPresenter.swift */; };
@@ -142,6 +147,11 @@
 		098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsPresenter.swift; sourceTree = "<group>"; };
 		098E933F2FCCB44D00FC7E5F /* SportsViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsViewCell.swift; sourceTree = "<group>"; };
 		098E93402FCCB44D00FC7E5F /* SportsViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SportsViewCell.xib; sourceTree = "<group>"; };
+		0994F45E2FDC719C00B12783 /* Onboarding.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Onboarding.storyboard; sourceTree = "<group>"; };
+		0994F4602FDC75E500B12783 /* OnboardingPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPageViewController.swift; sourceTree = "<group>"; };
+		0994F4622FDC783000B12783 /* FirstOnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstOnboardingViewController.swift; sourceTree = "<group>"; };
+		0994F4642FDC786300B12783 /* SecondOnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondOnboardingViewController.swift; sourceTree = "<group>"; };
+		0994F4662FDC789400B12783 /* ThirdOnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThirdOnboardingViewController.swift; sourceTree = "<group>"; };
 		9F1336ED2FD55B96009EB32E /* MockLocalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockLocalService.swift; sourceTree = "<group>"; };
 		9F1336EF2FD55BC8009EB32E /* FavoritePresenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritePresenterTests.swift; sourceTree = "<group>"; };
 		9F20FFF82FD40781005E43F4 /* FavoritesPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesPresenter.swift; sourceTree = "<group>"; };
@@ -292,6 +302,7 @@
 		094902D92FCB8A0D003FCBD6 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				0994F45C2FDC716700B12783 /* Onboarding */,
 				9F5BA06B2FD00A2F00A991EB /* Team Details */,
 				09779A582FCE22DA00289244 /* League Details */,
 				9FAF83102FCEC7D800FABEC7 /* Favorites */,
@@ -305,6 +316,7 @@
 			isa = PBXGroup;
 			children = (
 				0974B5F52FD427C50042B466 /* EmptyStateCell.xib */,
+				0994F45E2FDC719C00B12783 /* Onboarding.storyboard */,
 				9F20FFFA2FD42D9E005E43F4 /* SnackbarView.swift */,
 				097CCD122FCF5D1B00D81102 /* SectionHeaderView.xib */,
 				09779A652FCE241100289244 /* TeamCell.xib */,
@@ -391,6 +403,25 @@
 				098E933D2FCCB41400FC7E5F /* SportsPresenter.swift */,
 			);
 			path = Presenter;
+			sourceTree = "<group>";
+		};
+		0994F45C2FDC716700B12783 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				0994F45D2FDC717C00B12783 /* View */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		0994F45D2FDC717C00B12783 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				0994F4602FDC75E500B12783 /* OnboardingPageViewController.swift */,
+				0994F4622FDC783000B12783 /* FirstOnboardingViewController.swift */,
+				0994F4642FDC786300B12783 /* SecondOnboardingViewController.swift */,
+				0994F4662FDC789400B12783 /* ThirdOnboardingViewController.swift */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 		9F20FFF72FD40772005E43F4 /* Presenter */ = {
@@ -613,6 +644,7 @@
 				09779A672FCE241100289244 /* TeamCell.xib in Resources */,
 				09779A622FCE23B900289244 /* LatestEventsCell.xib in Resources */,
 				9F5BA0742FD0129C00A991EB /* PlayerRowCell.xib in Resources */,
+				0994F45F2FDC719C00B12783 /* Onboarding.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -637,6 +669,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0994F4632FDC783000B12783 /* FirstOnboardingViewController.swift in Sources */,
+				0994F4672FDC789400B12783 /* ThirdOnboardingViewController.swift in Sources */,
 				9F5BA0682FD005D900A991EB /* Team.swift in Sources */,
 				098E933E2FCCB41400FC7E5F /* SportsPresenter.swift in Sources */,
 				094902A02FCB8871003FCBD6 /* AppDelegate.swift in Sources */,
@@ -649,6 +683,7 @@
 				09779A5D2FCE236B00289244 /* UpcomingEventsCell.swift in Sources */,
 				9F20FFFB2FD42D9E005E43F4 /* SnackbarView.swift in Sources */,
 				9FE3FCA12FD3A2BB002E35CC /* LeagueEntity+CoreDataClass.swift in Sources */,
+				0994F4612FDC75E500B12783 /* OnboardingPageViewController.swift in Sources */,
 				9FE3FCA22FD3A2BB002E35CC /* LeagueEntity+CoreDataProperties.swift in Sources */,
 				098E933C2FCCB3DA00FC7E5F /* SportsViewController.swift in Sources */,
 				09779A662FCE241100289244 /* TeamCell.swift in Sources */,
@@ -666,6 +701,7 @@
 				9F306E8F2FCCF21B000E5F7B /* LeagueTableViewCell.swift in Sources */,
 				097EC3CA2FD1BDBA004C3581 /* SportType.swift in Sources */,
 				9F5BA0732FD0129C00A991EB /* PlayerRowCell.swift in Sources */,
+				0994F4652FDC786300B12783 /* SecondOnboardingViewController.swift in Sources */,
 				9F5BA0762FD0217A00A991EB /* TeamDetailsViewController.swift in Sources */,
 				9F5BA06A2FD0060200A991EB /* TennisPlayer.swift in Sources */,
 				097CCD102FCF22CA00D81102 /* LeagueDetailsViewController.swift in Sources */,
@@ -864,7 +900,7 @@
 				INFOPLIST_FILE = GoSports/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
@@ -892,7 +928,7 @@
 				INFOPLIST_FILE = GoSports/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
